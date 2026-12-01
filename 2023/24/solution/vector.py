@@ -1,5 +1,5 @@
 class Vector:
-    def __init__(self, x: int, y: int, z: int):
+    def __init__(self, x: int, y: int, z: int) -> None:
         self._x = x
         self._y = y
         self._z = z

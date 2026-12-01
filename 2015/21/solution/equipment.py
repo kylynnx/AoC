@@ -1,5 +1,5 @@
 class Equipment:
-    def __init__(self, damage: int, armor: int, cost: int):
+    def __init__(self, damage: int, armor: int, cost: int) -> None:
         self._cost = cost
         self._damage = damage
         self._armor = armor

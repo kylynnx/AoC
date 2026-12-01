@@ -1,0 +1,2 @@
+class ElfDeathException(Exception):
+    pass

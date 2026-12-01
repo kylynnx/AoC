@@ -19,6 +19,7 @@ def calculate_decompressed_length(compressed_content: str, nested_compression: b
 
     return decompressed_length
 
+
 def handle_marker(compressed_content: str, nested_compression: bool) -> tuple[int, int]:
     letter_count = 0
     pointer_movement = 0
@@ -44,15 +45,16 @@ def handle_marker(compressed_content: str, nested_compression: bool) -> tuple[in
     return pointer_movement, length_addition
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         compressed_content = f.read()
+
     decompressed_length = calculate_decompressed_length(compressed_content)
     print(f"The decompressed length is {decompressed_length} using version 1.")
+
     decompressed_length = calculate_decompressed_length(compressed_content, nested_compression=True)
     print(f"The decompressed length is {decompressed_length} using version 2.")
 
 
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

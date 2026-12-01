@@ -3,13 +3,13 @@ from part_01 import DistanceMaze
 
 
 class AreaMaze(DistanceMaze):
-    def __init__(self, filename: str):
+    def __init__(self, filename: str) -> None:
         super().__init__(filename=filename)
         self._area = None
         self._internals = None
 
     @property
-    def area(self):
+    def area(self) -> int:
         # https://en.wikipedia.org/wiki/Shoelace_formula
         if self._area is None:
             self._set_area()
@@ -17,14 +17,14 @@ class AreaMaze(DistanceMaze):
         return self._area
 
     @property
-    def internals(self):
+    def internals(self) -> int:
         # https://en.wikipedia.org/wiki/Pick%27s_theorem
         if self._internals is None:
-            self._internals = self.area - (self.circumference / 2) + 1
+            self._internals = self.area - (self.circumference // 2) + 1
 
         return self._internals
 
-    def _set_area(self):
+    def _set_area(self) -> None:
         _area = 0
 
         start = self._get(self._starting_position)
@@ -50,13 +50,13 @@ class AreaMaze(DistanceMaze):
             current_coordinate = next_coordinate
             current_position = self._get(move.coordinate)
 
-        self._area = _area / 2
+        self._area = _area // 2
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     maze = AreaMaze(filename)
     print(maze.internals)
 
 
-if __name__ == '__main__':
-    main('../input.txt')
+if __name__ == "__main__":
+    main("../input.txt")

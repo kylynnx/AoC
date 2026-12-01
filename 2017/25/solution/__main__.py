@@ -2,7 +2,7 @@ from state_factory import StateFactory
 from turing_machine import TuringMachine
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     states, starting_state, steps = StateFactory.load(filename)
     turing_machine = TuringMachine()
 

@@ -1,8 +1,5 @@
-from typing import List
-
-
 class Register:
-    def __init__(self, initial_value: int = 1, break_points: List[int] = None):
+    def __init__(self, initial_value: int = 1, break_points: list[int] | None = None) -> None:
         self._value = initial_value
         if break_points is None:
             self._break_points = [20, 60, 100, 140, 180, 220]
@@ -13,40 +10,40 @@ class Register:
         self._signal_strength = None
         self._break_point_index = 0
         self._break_point_count = len(self._break_points)
-        self._crt = ''
+        self._crt = ""
 
     @property
-    def crt(self):
-        crt_image = ''
+    def crt(self) -> str:
+        crt_image = ""
 
         for i in range(len(self._crt)):
             crt_image += self._crt[i]
             if i % 40 == 39:
-                crt_image += '\n'
+                crt_image += "\n"
 
         return crt_image
 
     @property
-    def signal_strength(self):
+    def signal_strength(self) -> int:
         if self._signal_strength is None:
             self._signal_strength = sum(_ * __ for _, __ in zip(self._break_points, self._break_values))
 
         return self._signal_strength
 
-    def _update_crt(self, count_steps: int):
+    def _update_crt(self, count_steps: int) -> None:
         for i in range(count_steps):
             cursor = (self._current_cycle + i - 1) % 40 + 1
             if self._value <= cursor < self._value + 3:
-                self._crt += '#'
+                self._crt += "#"
             else:
-                self._crt += '.'
+                self._crt += "."
 
-    def perform_operation(self, operation: str):
+    def perform_operation(self, operation: str) -> None:
         if operation == "noop":
             value_change = 0
             cycle_change = 1
         else:
-            value_change = int(operation.split(' ')[1])
+            value_change = int(operation.split(" ")[1])
             cycle_change = 2
 
         self._update_crt(cycle_change)

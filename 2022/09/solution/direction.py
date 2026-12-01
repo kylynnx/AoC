@@ -10,13 +10,13 @@ class Direction(Enum):
     DOWN = Coordinate(0, -1)
 
     @staticmethod
-    def deserialize(direction_string: str) -> 'Direction':
+    def deserialize(direction_string: str) -> Direction:
         match direction_string:
-            case 'R':
+            case "R":
                 return Direction.RIGHT
-            case 'L':
+            case "L":
                 return Direction.LEFT
-            case 'U':
+            case "U":
                 return Direction.UP
-            case 'D':
+            case _:  # "D"
                 return Direction.DOWN

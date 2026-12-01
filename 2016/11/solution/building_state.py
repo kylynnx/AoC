@@ -2,6 +2,7 @@ import re
 from copy import copy
 from itertools import combinations
 
+
 type floor_combinations = list[tuple[set[str], set[str]]]
 
 
@@ -12,20 +13,20 @@ def check_floor_safe(generators: set[str], microchips: set[str]) -> bool:
 
 
 class Floor:
-    def __init__(self, generators: set[str], microchips: set[str]):
+    def __init__(self, generators: set[str], microchips: set[str]) -> None:
         self.generators = generators
         self.microchips = microchips
 
-    def __str__(self):
+    def __str__(self) -> str:
         floor = (" ".join(f"{_[0].upper()}G" for _ in self.generators) + " " ) if self.generators else ""
         floor += " ".join(f"{_[0].upper()}M" for _ in self.microchips) if self.microchips else ""
         return floor
 
     @property
-    def is_empty(self):
+    def is_empty(self) -> bool:
         return not (self.generators or self.microchips)
 
-    def copy(self) -> "Floor":
+    def copy(self) -> Floor:
         return Floor(generators=copy(self.generators), microchips=copy(self.microchips))
 
     @property
@@ -33,7 +34,7 @@ class Floor:
         return len(self.microchips.intersection(self.generators))
 
     @property
-    def single_microchips(self):
+    def single_microchips(self) -> set[str]:
         return self.microchips - self.generators
 
     def combinations(self) -> floor_combinations:
@@ -68,7 +69,7 @@ class Floor:
 
 
 class BuildingState:
-    def __init__(self, floors: list[Floor], elevator_floor: int, minimal_floor: int, moves: int):
+    def __init__(self, floors: list[Floor], elevator_floor: int, minimal_floor: int, moves: int) -> None:
         self.floors = floors
         self.elevator_floor = elevator_floor
         self.minimal_floor = minimal_floor
@@ -79,11 +80,11 @@ class BuildingState:
         return self._moves
 
     @property
-    def assembled(self):
+    def assembled(self) -> bool:
         return [_.is_empty for _ in self.floors] == [True, True, True, False]
 
     @staticmethod
-    def from_file(filename: str) -> "BuildingState":
+    def from_file(filename: str) -> BuildingState:
         with open(filename) as f:
             floor_descriptions = f.readlines()
 
@@ -96,7 +97,7 @@ class BuildingState:
 
         return BuildingState(floors, elevator_floor=0, minimal_floor=0, moves=0)
 
-    def __str__(self):
+    def __str__(self) -> str:
         building = ""
         for floor_id, floor in enumerate(self.floors):
             building = f"F{floor_id + 1}{" E" if floor_id == self.elevator_floor else "  "} {floor}\n" + building
@@ -104,12 +105,16 @@ class BuildingState:
         return building
 
     @property
-    def id(self):
+    def id(self) -> tuple[int, tuple[int, ...], tuple[int, int]]:
         pairs = tuple(_.pair_count for _ in self.floors)
         brackets = []
+
         for idx, floor in enumerate(self.floors):
             local_brackets = []
+
             for chip in floor.single_microchips:
                 local_brackets.append((idx, [chip in _.generators for _ in self.floors].index(True)))
+
             brackets += sorted(local_brackets)
+
         return self.elevator_floor, pairs, tuple(_ for _ in brackets)

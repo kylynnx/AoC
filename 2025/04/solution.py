@@ -19,7 +19,7 @@ class Directions(Enum):
 
 
 class Cafeteria(defaultdict):
-    def __missing__(self, key: complex):
+    def __missing__(self, key: complex) -> PositionType:
         item = PositionType.EMPTY
         self[key] = item
 
@@ -48,7 +48,7 @@ class Cafeteria(defaultdict):
             self[position] = PositionType.EMPTY
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         lines = [_.strip() for _ in f.readlines()]
 

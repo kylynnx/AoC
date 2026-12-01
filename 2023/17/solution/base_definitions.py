@@ -1,5 +1,4 @@
 from enum import Enum
-from typing import Tuple
 
 
 class Direction(Enum):
@@ -9,7 +8,7 @@ class Direction(Enum):
     DOWN = (0, 1, 3)
 
 
-def rotate_direction(direction: Direction) -> Tuple[Direction, Direction]:
+def rotate_direction(direction: Direction) -> tuple[Direction, Direction]:
     match direction:
         case Direction.UP | Direction.DOWN:
             return Direction.LEFT, Direction.RIGHT

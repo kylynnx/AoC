@@ -5,6 +5,7 @@ from spell_type import SpellType
 
 deal_two_heal_two = GameStateChange(boss_hp_change=-2, player_hp_change=2)
 
+
 class Drain(BaseSpell):
     spell_type = SpellType.DRAIN
     cost = 73

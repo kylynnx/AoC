@@ -1,12 +1,10 @@
-from typing import Tuple, List
-
 from dijkstar import Graph
 
 
 class GraphBuilder:
     def __init__(self, filename: str, start_elevation: int = 0, target_elevation: int = 25) -> None:
         with open(filename) as _f:
-            self._hill = [_.strip('\n') for _ in _f.readlines()]
+            self._hill = [_.strip("\n") for _ in _f.readlines()]
 
         self._number_hill = []
         self._dim_x = len(self._hill[0])
@@ -15,7 +13,7 @@ class GraphBuilder:
         self._target_elevation = target_elevation
         self._optional_starts = None
 
-    def build(self) -> Tuple[Graph, Tuple[int, int], Tuple[int, int]]:
+    def build(self) -> tuple[Graph, tuple[int, int], tuple[int, int]]:
         graph = Graph(undirected=False)
 
         start, target = self._find_start_and_target()
@@ -28,28 +26,28 @@ class GraphBuilder:
 
         return graph, start, target
 
-    def _find_start_and_target(self) -> Tuple[Tuple[int, int], Tuple[int, int]]:
+    def _find_start_and_target(self) -> tuple[tuple[int, int], tuple[int, int]]:
         start = None
         target = None
 
         y = 0
         while start is None or target is None:
-            if 'S' in self._hill[y]:
-                start = (self._hill[y].index('S'), y)
-            if 'E' in self._hill[y]:
-                target = (self._hill[y].index('E'), y)
+            if "S" in self._hill[y]:
+                start = (self._hill[y].index("S"), y)
+            if "E" in self._hill[y]:
+                target = (self._hill[y].index("E"), y)
             y += 1
 
         return start, target
 
-    def _set_number_hill(self, start: Tuple[int, int], target: Tuple[int, int]):
+    def _set_number_hill(self, start: tuple[int, int], target: tuple[int, int]) -> None:
         for hill_line in self._hill:
-            self._number_hill.append([ord(_) - ord('a') for _ in hill_line])
+            self._number_hill.append([ord(_) - ord("a") for _ in hill_line])
 
         self._number_hill[start[1]][start[0]] = self._start_elevation
         self._number_hill[target[1]][target[0]] = self._target_elevation
 
-    def _get_neighbors(self, x: int, y: int) -> List[Tuple[int, int]]:
+    def _get_neighbors(self, x: int, y: int) -> list[tuple[int, int]]:
         allowed_neighbors = []
 
         height = self._number_hill[y][x]
@@ -69,7 +67,7 @@ class GraphBuilder:
         return allowed_neighbors
 
     @property
-    def optional_starts(self):
+    def optional_starts(self) -> list[tuple[int, int]]:
         if self._optional_starts is None:
             self._optional_starts = []
             for x in range(self._dim_x):

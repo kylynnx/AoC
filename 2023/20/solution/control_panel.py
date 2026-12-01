@@ -1,5 +1,4 @@
 import re
-from typing import Dict, List, Optional
 
 from pulse import Pulse, PulseType
 from pulse_count import PulseCount
@@ -7,41 +6,45 @@ from pulse_modules import ModuleType, PulseModule, Broadcaster, OutputModule
 
 
 class ControlPanel:
-    def __init__(self, filename: Optional[str] = None, pulse_modules: Optional[Dict[str, PulseModule]] = None):
+    def __init__(self, filename: str | None = None, pulse_modules: dict[str, PulseModule] | None = None) -> None:
         if filename is not None:
             self._pulse_modules = self._get_pulse_modules(filename)
         elif pulse_modules is not None:
             self._pulse_modules = pulse_modules
         else:
-            raise ValueError('Must either provide `filename` or `pulse_modules`')
-        self._pulse_counts: List[PulseCount] = []
+            raise ValueError("Must either provide `filename` or `pulse_modules`")
+        self._pulse_counts: list[PulseCount] = []
 
     @property
-    def is_in_start_position(self):
+    def is_in_start_position(self) -> bool:
         return all(_.is_in_start_position for _ in self._pulse_modules.values())
 
     @staticmethod
-    def _get_pulse_modules(filename: str) -> Dict[str, PulseModule]:
+    def _get_pulse_modules(filename: str) -> dict[str, PulseModule]:
         target_map = {}
         target_set = set()
         source_map = {}
         klass_map = {}
         names = set()
         modules = {}
-        with open(filename, 'r') as _f:
+        with open(filename, "r") as _f:
             raw_lines = _f.readlines()
 
         for line in raw_lines:
-            identifier, target_list = line.split(' -> ')
-            targets = target_list.strip('\n').split(', ')
+            identifier, target_list = line.split(" -> ")
+            targets = target_list.strip("\n").split(", ")
 
-            if identifier == 'broadcaster':
+            if identifier == "broadcaster":
                 modules[identifier] = Broadcaster(targets=targets)
                 name = identifier
             else:
-                match = re.match(r'([%&])([a-z]+)', identifier)
-                kls = PulseModule.get_module_class(ModuleType(match.group(1)))
-                name = match.group(2)
+                module_match = re.match(r"([%&])([a-z]+)", identifier)
+
+                if module_match is None:
+                    raise ValueError(f"Invalid module identifier: {identifier}")
+
+                kls = PulseModule.get_module_class(ModuleType(module_match.group(1)))
+                name = module_match.group(2)
                 names.add(name)
                 klass_map[name] = kls
                 target_map[name] = targets
@@ -65,19 +68,19 @@ class ControlPanel:
 
         return modules
 
-    def reset(self):
+    def reset(self) -> None:
         self._pulse_counts = []
         for pulse_module in self._pulse_modules.values():
             pulse_module.reset()
 
-    def get_module(self, module_name: str):
+    def get_module(self, module_name: str) -> PulseModule:
         return self._pulse_modules[module_name]
 
-    def cycle(self):
+    def cycle(self) -> None:
         broadcaster = self._pulse_modules[ModuleType.BROADCASTER.value]
 
         pulses = broadcaster.handle_pulse(
-            Pulse(pulse_type=PulseType.LOW, source='button', target=ModuleType.BROADCASTER.value)
+            Pulse(pulse_type=PulseType.LOW, source="button", target=ModuleType.BROADCASTER.value)
         )
         pulse_count = PulseCount(low=1, high=0)
 
@@ -109,7 +112,7 @@ class ControlPanel:
 
         return low_pulses * high_pulses
 
-    def get_button_presses_until_pulse(self, pulse_type: PulseType, module_name: str):
+    def get_button_presses_until_pulse(self, pulse_type: PulseType, module_name: str) -> int:
         self.reset()
         pulse_sent = False
         broadcaster = self._pulse_modules[ModuleType.BROADCASTER.value]
@@ -119,7 +122,7 @@ class ControlPanel:
             button_presses += 1
 
             pulses = broadcaster.handle_pulse(
-                Pulse(pulse_type=PulseType.LOW, source='button', target=ModuleType.BROADCASTER.value)
+                Pulse(pulse_type=PulseType.LOW, source="button", target=ModuleType.BROADCASTER.value)
             )
 
             while pulses:
@@ -128,4 +131,5 @@ class ControlPanel:
                     pulse_sent = True
                     break
                 pulses += self._pulse_modules[handled_pulse.target].handle_pulse(pulse=handled_pulse)
+
         return button_presses

@@ -1,9 +1,9 @@
-from typing import List, Callable, Tuple
+from typing import Callable
 
 
 class Monkey:
-    def __init__(self, uid: int, starting_items: List[int], denominator: int, true_target: int, false_target: int,
-                 update_func: Callable[[int], int]):
+    def __init__(self, uid: int, starting_items: list[int], denominator: int, true_target: int, false_target: int,
+                 update_func: Callable[[int], int]) -> None:
         self._id = uid
         self._items = starting_items
         self._denominator = denominator
@@ -13,18 +13,18 @@ class Monkey:
         self._inspected_items = 0
 
     @property
-    def id(self):
+    def id(self) -> int:
         return self._id
 
     @property
-    def denominator(self):
+    def denominator(self) -> int:
         return self._denominator
 
     @property
-    def inspected_items(self):
+    def inspected_items(self) -> int:
         return self._inspected_items
 
-    def inspect_items(self, denominator_product: int = None) -> List[Tuple[int, int]]:
+    def inspect_items(self, denominator_product: int | None = None) -> list[tuple[int, int]]:
         queue = []
 
         while self._items:
@@ -32,7 +32,7 @@ class Monkey:
             item = self._items.pop(0)
             new_item = self._update_func(item)
 
-            if denominator_product:
+            if denominator_product is not None:
                 new_item %= denominator_product
             else:
                 new_item //= 3
@@ -44,5 +44,5 @@ class Monkey:
 
         return queue
 
-    def get_item(self, item: int):
+    def get_item(self, item: int) -> None:
         self._items.append(item)

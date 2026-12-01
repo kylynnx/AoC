@@ -1,13 +1,13 @@
 import re
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 
 
-class Instruction:
-    def __init__(self, register: str):
+class Instruction(ABC):
+    def __init__(self, register: str) -> None:
         self._register = register
 
     @property
-    def register(self):
+    def register(self) -> str:
         return self._register
 
     @abstractmethod
@@ -31,7 +31,7 @@ class HalfInstruction(Instruction):
 
 
 class JumpInstruction(Instruction):
-    def __init__(self, register: str, offset: int):
+    def __init__(self, register: str, offset: int) -> None:
         super().__init__(register=register)
         self._offset = offset
 
@@ -79,9 +79,11 @@ class InstructionFactory:
 
         jump_match = re.match(r"(ji[eo]) ([ab]), (.+)", instruction_string)
 
-        match jump_match.group(1):
-            case "jio":
-                return JumpIfOneInstruction(register=jump_match.group(2), offset=int(jump_match.group(3)))
+        if jump_match is None:
+            raise ValueError(f"invalid instruction string {instruction_string}")
 
-            case "jie":
-                return JumpIfEvenInstruction(register=jump_match.group(2), offset=int(jump_match.group(3)))
+        if jump_match.group(1) == "jio":
+            return JumpIfOneInstruction(register=jump_match.group(2), offset=int(jump_match.group(3)))
+
+        # jie
+        return JumpIfEvenInstruction(register=jump_match.group(2), offset=int(jump_match.group(3)))

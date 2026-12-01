@@ -1,5 +1,3 @@
-from typing import Union, Optional
-
 from attribute_range import AttributeRange
 from final_type import FinalType
 
@@ -7,8 +5,8 @@ from final_type import FinalType
 class RangeGear:
     def __init__(
         self, x_range: AttributeRange, m_range: AttributeRange, a_range: AttributeRange, s_range: AttributeRange,
-        target: Optional[Union[str, FinalType]]
-    ):
+        target: str | FinalType | None
+    ) -> None:
         self._x_range = x_range
         self._m_range = m_range
         self._a_range = a_range
@@ -16,34 +14,34 @@ class RangeGear:
         self._target = target
 
     @property
-    def x_range(self):
+    def x_range(self) -> AttributeRange:
         return self._x_range
 
     @property
-    def m_range(self):
+    def m_range(self) -> AttributeRange:
         return self._m_range
 
     @property
-    def a_range(self):
+    def a_range(self) -> AttributeRange:
         return self._a_range
 
     @property
-    def s_range(self):
+    def s_range(self) -> AttributeRange:
         return self._s_range
 
     @property
-    def target(self):
-        return self._target
+    def target(self) -> FinalType | str:
+        return self._target or ""
 
     @target.setter
-    def target(self, value):
+    def target(self, value: str | FinalType) -> None:
         self._target = value
 
     @property
-    def combinations(self):
+    def combinations(self) -> int:
         return self._x_range.range * self._m_range.range * self._a_range.range * self._s_range.range
 
-    def copy(self):
+    def copy(self) -> RangeGear:
         return RangeGear(
             x_range=AttributeRange(start=self._x_range.start, end=self._x_range.end),
             m_range=AttributeRange(start=self._m_range.start, end=self._m_range.end),

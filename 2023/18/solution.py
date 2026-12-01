@@ -1,10 +1,10 @@
 import re
 from enum import Enum
-from typing import Tuple, List, Callable
+from typing import Callable
 
 
 class Coordinate:
-    def __init__(self, x: int, y: int):
+    def __init__(self, x: int, y: int) -> None:
         self._x = x
         self._y = y
 
@@ -16,10 +16,10 @@ class Coordinate:
     def y(self):
         return self._y
 
-    def __add__(self, other: 'Coordinate'):
+    def __add__(self, other: Coordinate) -> Coordinate:
         return Coordinate(x=self._x + other.x, y=self._y + other.y)
 
-    def __mul__(self, other: int):
+    def __mul__(self, other: int) -> Coordinate:
         return Coordinate(x=self._x * other, y=self._y * other)
 
 
@@ -32,29 +32,38 @@ class Direction(Enum):
 
 def get_direction(direction: str) -> Direction:
     match direction:
-        case '0':
+        case "0":
             return Direction.R
-        case '1':
+        case "1":
             return Direction.D
-        case '2':
+        case "2":
             return Direction.L
-        case '3':
+        case _:  # "3"
             return Direction.U
 
 
-def deserialize_line(line: str) -> Tuple[Direction, int]:
-    match = re.match(r'([LRUD]) ([0-9]{1,2})', line)
-    return Direction[match.group(1)], int(match.group(2))
+def deserialize_line(line: str) -> tuple[Direction, int]:
+    line_match = re.match(r"([LRUD]) ([0-9]{1,2})", line)
+    
+    if line_match is None:
+        raise ValueError("Invalid line format")
+    
+    return Direction[line_match.group(1)], int(line_match.group(2))
 
 
-def hex_line(line: str) -> Tuple[Direction, int]:
-    match = re.match(r'[LRUD] [0-9]{1,2} \(#([0-9a-f]{5})([0-9a-f])\)', line)
-    distance = int(match.group(1), 16)
-    direction = get_direction(match.group(2))
+def hex_line(line: str) -> tuple[Direction, int]:
+    line_match = re.match(r"[LRUD] [0-9]{1,2} \(#([0-9a-f]{5})([0-9a-f])\)", line)
+
+    if line_match is None:
+        raise ValueError("Invalid line format")
+
+    distance = int(line_match.group(1), 16)
+    direction = get_direction(line_match.group(2))
+
     return direction, distance
 
 
-def transform_nodes(nodes: List[Coordinate]) -> List[Coordinate]:
+def transform_nodes(nodes: list[Coordinate]) -> list[Coordinate]:
     min_x = min(_.x for _ in nodes)
     min_y = min(_.y for _ in nodes)
 
@@ -70,7 +79,7 @@ def transform_nodes(nodes: List[Coordinate]) -> List[Coordinate]:
     return area_nodes
 
 
-def determine_area(nodes: List[Coordinate]) -> int:
+def determine_area(nodes: list[Coordinate]) -> int:
     internal_area = 0
     circumference = 0
     current_coordinate = nodes[0]
@@ -94,21 +103,30 @@ def determine_area(nodes: List[Coordinate]) -> int:
     return area
 
 
-def main(filename: str, line_function: Callable[[str], Tuple[Direction, int]]):
+def dig_instructions(instructions: list[str], line_function: Callable[[str], tuple[Direction, int]]) -> int:
     _previous = Coordinate(x=0, y=0)
     nodes = []
 
-    with open(filename, 'r') as _f:
-        for line in _f.readlines():
-            direction, length = line_function(line)
-            _previous = _previous + (direction.value * length)
-            nodes.append(_previous)
+    for line in instructions:
+        direction, length = line_function(line)
+        _previous = _previous + (direction.value * length)
+        nodes.append(_previous)
 
     area_nodes = transform_nodes(nodes)
 
-    print(determine_area(area_nodes))
+    return determine_area(area_nodes)
 
 
-if __name__ == '__main__':
-    main('./input.txt', line_function=deserialize_line)
-    main('./input.txt', line_function=hex_line)
+def main(filename: str) -> None:
+    with open(filename, "r") as _f:
+        instructions = _f.readlines()
+
+    area = dig_instructions(instructions, deserialize_line)
+    print(f"Following the instructions the pool holds {area} cubic meters of lava.")
+
+    area = dig_instructions(instructions, hex_line)
+    print(f"With the swapped instructions the volume is {area} cubic meters.")
+
+
+if __name__ == "__main__":
+    main("input.txt")

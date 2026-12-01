@@ -30,11 +30,17 @@ class StateFactory:
     def load_starting_state(description: str) -> str:
         re_match = re.match(r"^Begin in state ([A-Z]).$", description)
 
+        if re_match is None:
+            raise ValueError("Invalid start state")
+
         return re_match.group(1)
 
     @staticmethod
     def load_steps(description: str) -> int:
         re_match = re.match(r"^Perform a diagnostic checksum after ([1-9]+) steps.$", description)
+
+        if re_match is None:
+            raise ValueError("Invalid steps")
 
         return int(re_match.group(1))
 
@@ -60,6 +66,9 @@ class StateFactory:
     def load_name(description: str) -> str:
         re_match = re.match(r"In state ([A-Z])", description)
 
+        if re_match is None:
+            raise ValueError("Invalid state")
+
         return re_match.group(1)
 
     @staticmethod
@@ -76,16 +85,25 @@ class StateFactory:
     def load_value_mapping(description: str) -> int:
         re_match = re.search(r"Write the value ([0-9]).", description)
 
+        if re_match is None:
+            raise ValueError("Invalid value")
+
         return int(re_match.group(1))
 
     @staticmethod
     def load_state_mapping(description: str) -> str:
         re_match = re.search(r"Continue with state ([A-Z])", description)
 
+        if re_match is None:
+            raise ValueError("Invalid state")
+
         return re_match.group(1)
 
     @staticmethod
     def load_direction_mapping(description: str) -> int:
         re_match = re.search(r"Move one slot to the (left|right)", description)
+
+        if re_match is None:
+            raise ValueError("Invalid direction")
 
         return 1 if re_match.group(1) == "right" else -1

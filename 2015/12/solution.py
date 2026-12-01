@@ -34,10 +34,10 @@ def part_two(filename: str) -> int:
     return get_sum(content)
 
 
-def main(filename: str):
-    print(part_one(filename))
-    print(part_two(filename))
+def main(filename: str) -> None:
+    print(f"The sum of all numbers is {part_one(filename)}.")
+    print(f"Ignoring everything 'red' the sum is {part_two(filename)}.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

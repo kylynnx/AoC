@@ -1,4 +1,4 @@
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         rotations = [_.strip()  for _ in f.readlines()]
 

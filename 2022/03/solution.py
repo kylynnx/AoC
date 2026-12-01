@@ -1,8 +1,5 @@
-from typing import List
-
-
 def determine_item_priority(item) -> int:
-    return ord(item.lower()) - ord('a') + 1 + 26 * item.isupper()
+    return ord(item.lower()) - ord("a") + 1 + 26 * item.isupper()
 
 
 def determine_rucksack_priority(rucksack: str) -> int:
@@ -18,7 +15,7 @@ def determine_rucksack_priority(rucksack: str) -> int:
     return rucksack_priority
 
 
-def determine_group_priority(group: List[str]) -> int:
+def determine_group_priority(group: list[str]) -> int:
     rucksack_sets = [set(_) for _ in group]
     badges = set.intersection(*rucksack_sets)
 
@@ -29,15 +26,15 @@ def determine_group_priority(group: List[str]) -> int:
     return badge_priority
 
 
-def main(filename: str):
-    with open(filename, 'r') as _f:
-        rucksacks = [_.strip('\n') for _ in _f.readlines()]
+def main(filename: str) -> None:
+    with open(filename, "r") as _f:
+        rucksacks = [_.strip("\n") for _ in _f.readlines()]
 
     priority_sum = 0
     for rucksack in rucksacks:
         priority_sum += determine_rucksack_priority(rucksack)
 
-    print(priority_sum)
+    print(f"The priority sum is {priority_sum}.")
 
     group_index = 0
     grouped_priority = 0
@@ -47,8 +44,9 @@ def main(filename: str):
 
         group_index += 3
 
-    print(grouped_priority)
+    print(f"The badge priority sum is {grouped_priority}.")
 
 
-if __name__ == '__main__':
-    main('input.txt')
+if __name__ == "__main__":
+    main("test.txt")
+    main("input.txt")

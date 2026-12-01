@@ -9,7 +9,10 @@ class Range(NamedTuple):
     def element_count(self) -> int:
         return self.max - self.min + 1
 
-    def __lt__(self, other: Range) -> bool:
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, Range):
+            return NotImplemented
+
         return self.min < other.min or (self.min == other.min and self.max < other.max)
 
     def overlaps(self, other: Range) -> bool:
@@ -27,7 +30,7 @@ class Range(NamedTuple):
         return Range(min(self.min, other.min), max(self.max, other.max))
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         ranges, available_ids = f.read().split("\n\n")
 

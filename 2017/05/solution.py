@@ -2,7 +2,7 @@ from copy import copy
 from typing import Callable
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         instructions = [int(_.strip("\n")) for _ in f.readlines()]
     steps = execute_instructions(copy(instructions), increase)
@@ -22,6 +22,7 @@ def decrease_large_values_increase_small(value: int) -> int:
 
     return value + 1
 
+
 def execute_instructions(instructions: list[int], update_function: Callable[[int], int]) -> int:
     steps = 0
     pointer = 0
@@ -33,6 +34,7 @@ def execute_instructions(instructions: list[int], update_function: Callable[[int
         pointer += jump_offset
 
     return steps
+
 
 if __name__ == "__main__":
     main("input.txt")

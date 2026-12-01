@@ -2,6 +2,7 @@ from base_spell import BaseSpell
 from game_state_change import GameStateChange
 from spell_type import SpellType
 
+
 deal_three_damage = GameStateChange(boss_hp_change=-3)
 
 

@@ -1,23 +1,12 @@
-from typing import Type
-
 from rules import Rule
 
 
 class WordChecker:
-    def __init__(self, rules: list[Type[Rule]]):
+    def __init__(self, rules: list[type[Rule]]) -> None:
         self._rules = rules
 
-    def check(self, words: list[str]):
-        nice_words = 0
+    def check(self, words: list[str]) -> int:
+        return sum(self._check_word(word) for word in words)
 
-        for word in words:
-            nice_words += self._check_word(word)
-
-        return nice_words
-
-    def _check_word(self, word: str):
-        for rule in self._rules:
-            if not rule.check(word):
-                return False
-
-        return True
+    def _check_word(self, word: str) -> bool:
+        return all(_.check(word) for _ in self._rules)

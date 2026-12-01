@@ -1,0 +1,1 @@
+type Registers = list[int]

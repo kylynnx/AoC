@@ -1,20 +1,18 @@
+from collections import defaultdict
+
+
 class CityMap:
-    def __init__(self):
-        self._map: dict[str, dict[str, int]] = {}
-        self._cities: list[str] = []
+    def __init__(self) -> None:
+        self._map: dict[str, dict[str, int]] = defaultdict(dict)
+        self._cities: set[str] = set()
 
     @property
-    def cities(self):
+    def cities(self) -> set[str]:
         return self._cities
 
-    def add_connection(self, city_one: str, city_two: str, distance: int):
-        if city_one not in self._cities:
-            self._cities.append(city_one)
-            self._map[city_one] = {}
-
-        if city_two not in self._cities:
-            self._cities.append(city_two)
-            self._map[city_two] = {}
+    def add_connection(self, city_one: str, city_two: str, distance: int) -> None:
+        self._cities.add(city_one)
+        self._cities.add(city_two)
 
         self._map[city_one][city_two] = distance
         self._map[city_two][city_one] = distance

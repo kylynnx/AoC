@@ -1,6 +1,7 @@
 import math
 from collections import defaultdict
 from itertools import combinations
+from typing import Self
 
 
 def solve_quadratic(a: int, b: int, c: int) -> set[int]:
@@ -39,32 +40,35 @@ def solve_quadratic(a: int, b: int, c: int) -> set[int]:
 
 
 class Vector:
-    def __init__(self, x: int, y: int, z: int):
+    def __init__(self, x: int, y: int, z: int) -> None:
         self.x = x
         self.y = y
         self.z = z
 
-    def __add__(self, other):
+    def __add__(self, other) -> Vector:
         return Vector(self.x + other.x, self.y + other.y, self.z + other.z)
 
-    def __sub__(self, other):
+    def __sub__(self, other) -> Vector:
         return Vector(self.x - other.x, self.y - other.y, self.z - other.z)
 
-    def __abs__(self):
+    def __abs__(self) -> int:
         return abs(self.x) + abs(self.y) + abs(self.z)
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Vector):
+            return NotImplemented
+
         return self.x == other.x and self.y == other.y and self.z == other.z
 
     @classmethod
-    def from_string(cls, definition: str):
+    def from_string(cls, definition: str) -> Self:
         x, y, z = definition[3:].split(",")
 
         return cls(int(x), int(y), int(z))
 
 
 class Particle:
-    def __init__(self, idx: int, definition: str):
+    def __init__(self, idx: int, definition: str) -> None:
         self.idx = idx
 
         pos_def, vel_def, accel_def = definition[:-1].split(">, ")
@@ -72,7 +76,7 @@ class Particle:
         self.velocity = Vector.from_string(vel_def)
         self.acceleration = Vector.from_string(accel_def)
 
-    def move(self):
+    def move(self) -> None:
         self.velocity += self.acceleration
         self.position += self.velocity
 
@@ -97,7 +101,7 @@ class Particle:
             z=self.position.z+ self.velocity.z * t + t2 * self.acceleration.z,
         )
 
-    def __lt__(self, other):
+    def __lt__(self, other) -> bool:
         if abs(self.acceleration) != abs(other.acceleration):
             return abs(self.acceleration) < abs(other.acceleration)
 
@@ -120,7 +124,7 @@ class Particle:
         return None
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         particles = [Particle(idx=idx, definition=_.strip()) for idx, _ in enumerate(f.readlines())]
 

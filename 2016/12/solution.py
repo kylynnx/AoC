@@ -2,7 +2,10 @@ import string
 from collections.abc import Callable
 
 
-def main(filename: str):
+type MachineFunction = Callable[[list[int]], int]
+
+
+def main(filename: str) -> None:
     with open(filename) as f:
         instruction_strings = [_.strip("\n") for _ in f.readlines()]
         instructions = build_instruction_set(instruction_strings)
@@ -20,7 +23,7 @@ def main(filename: str):
     print(f"When the second machine halts, register a = {machine[0]}")
 
 
-def build_instruction_set(instructions: list[str]) -> list[Callable]:
+def build_instruction_set(instructions: list[str]) -> list[MachineFunction]:
     instruction_set = []
     for instruction in instructions:
         func, *args = instruction.split(" ")
@@ -40,12 +43,12 @@ def get_index_for_target(target: str) -> int:
     return ord(target) - ord("a")
 
 
-def build_copy_function(source: str, target: str) -> Callable:
+def build_copy_function(source: str, target: str) -> MachineFunction:
     tgt_idx = get_index_for_target(target)
     try:
         delta = int(source)
 
-        def copy(machine):
+        def copy(machine) -> int:
             machine[tgt_idx] = delta
             return 1
 
@@ -53,16 +56,16 @@ def build_copy_function(source: str, target: str) -> Callable:
     except ValueError:
         src_idx = get_index_for_target(source)
 
-        def copy(machine):
+        def copy(machine: list[int]) -> int:
             machine[tgt_idx] = machine[src_idx]
             return 1
 
         return copy
 
 
-def build_increase_function(target: str) -> Callable:
+def build_increase_function(target: str) -> MachineFunction:
     idx = get_index_for_target(target)
-    def increase(machine: list[int]):
+    def increase(machine: list[int]) -> int:
         machine[idx] += 1
 
         return 1
@@ -70,9 +73,9 @@ def build_increase_function(target: str) -> Callable:
     return increase
 
 
-def build_decrease_function(target: str) -> Callable:
+def build_decrease_function(target: str) -> MachineFunction:
     idx = get_index_for_target(target)
-    def decrease(machine: list[int]):
+    def decrease(machine: list[int]) -> int:
         machine[idx] -= 1
 
         return 1
@@ -80,24 +83,26 @@ def build_decrease_function(target: str) -> Callable:
     return decrease
 
 
-def build_jump_function(test_register: str, offset_string: str) ->  Callable:
+def build_jump_function(test_register: str, offset_string: str) ->  MachineFunction:
     offset = int(offset_string)
     if test_register in string.ascii_lowercase:
         idx = get_index_for_target(test_register)
-        def jump(machine: list[int]):
+
+        def jump(machine: list[int]) -> int:
             if machine[idx] != 0:
                 return offset
             return 1
+
         return jump
 
     test_constant = int(test_register)
     if test_constant != 0:
-        def jump(_: list[int]):
+        def jump(_: list[int]) -> int:
             return offset
 
         return jump
 
-    def jump(_: list[int]):
+    def jump(_: list[int]) -> int:
         return 1
 
     return jump

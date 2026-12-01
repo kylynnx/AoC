@@ -6,7 +6,6 @@ def find_number_of_steps(start_state: BuildingState) -> int:
     seen_states = set()
 
     states = [start_state]
-    final_state = None
 
     while states:
         current_state = states.pop(0)
@@ -16,15 +15,14 @@ def find_number_of_steps(start_state: BuildingState) -> int:
         seen_states.add(current_state.id)
 
         if current_state.assembled:
-            final_state = current_state
-            break
+            return current_state.moves
 
         states += get_next_states(current_state)
 
-    return final_state.moves
+    return -1
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     start_state = BuildingState.from_file(filename=filename)
     moves = find_number_of_steps(start_state)
     print(f"It takes {moves} moves.")
@@ -42,5 +40,5 @@ def main(filename: str):
     print(f"It takes {moves} moves with the additional parts.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("../input.txt")

@@ -54,7 +54,7 @@ def get_stream_score(stream: str, parent_score: int = -1) -> tuple[int, str, int
     return group_score, group, total_garbage_length
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         character_stream = f.read().strip()
 

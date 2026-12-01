@@ -1,0 +1,43 @@
+[workspace]
+authors = ["kylynnx"]
+channels = ["conda-forge"]
+name = "adevent_of_code"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[dependencies]
+python = ">=3.13"
+
+[pypi-dependencies]
+Dijkstar = "*"
+sympy = "*"
+networkx = "*"
+pillow = "*"
+pyfiglet = "*"
+pulp = "*"
+iso3166 = "*"
+num2words = "*"
+petname = "*"
+regex = "*"
+matplotlib = "*"
+scipy = "*"
+
+[feature.lint.dependencies]
+pre-commit = "*"
+prettier = "*"
+taplo = "*"
+pre-commit-hooks = "*"
+typos = "*"
+ruff = "*"
+
+[feature.lint.tasks]
+pre-commit-install = "pre-commit install --config .pre-commit-lint-config.yaml"
+pre-commit-run = "pre-commit run --all-files --config .pre-commit-lint-config.yaml"
+
+[feature.pycharm.dependencies]
+pixi-pycharm = "*"
+
+[environments]
+default = { features = ["pycharm"] }
+lint = { features = ["lint"] }
+pycharm = { features = ["pycharm"] }

@@ -1,7 +1,7 @@
 from hashlib import md5
 
 
-def main(passcode: str, find_longest: bool = False):
+def main(passcode: str, find_longest: bool = True) -> None:
     shortest_path = None
     longest_path_length = 0
 
@@ -47,7 +47,7 @@ def main(passcode: str, find_longest: bool = False):
 
 
 if __name__ == "__main__":
-    main(passcode="ihgpwlah", find_longest=True)  # DDRRRD, 370
-    main(passcode="kglvqrro", find_longest=True)  # DDUDRLRRUDRD, 492
-    main(passcode="ulqzkmiv", find_longest=True)  # DRURDRUDDLLDLUURRDULRLDUUDDDRR, 830
-    main(passcode="qzthpkfp", find_longest=True)
+    main(passcode="ihgpwlah")  # DDRRRD, 370
+    main(passcode="kglvqrro")  # DDUDRLRRUDRD, 492
+    main(passcode="ulqzkmiv")  # DRURDRUDDLLDLUURRDULRLDUUDDDRR, 830
+    main(passcode="qzthpkfp")

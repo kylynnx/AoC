@@ -1,4 +1,4 @@
-def main(filename: str, knot_size: int = 256):
+def main(filename: str, knot_size: int = 256) -> None:
     with open(filename) as f:
         input_string = f.read().strip()
 
@@ -11,7 +11,7 @@ def main(filename: str, knot_size: int = 256):
     print(f"The dense hash for the input \"{input_string}\" is {dense_hash}.")
 
 
-def calc_dense_knot_hash(input_string: str, knot_size: int = 256):
+def calc_dense_knot_hash(input_string: str, knot_size: int = 256) -> str:
     dense_lengths = get_ascii_lengths(input_string)
     knot = list(range(knot_size))
     current_position = 0

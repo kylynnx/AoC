@@ -16,7 +16,7 @@ def get_min_quantum_entanglement(packages: list[int], group_weight: int) -> int 
     return None
 
 
-def main(filename: str, groups: int):
+def main(filename: str, groups: int) -> None:
     with open(filename, "r") as f:
         packages = [int(_) for _ in f.readlines()]
 
@@ -24,9 +24,9 @@ def main(filename: str, groups: int):
 
     min_quantum_entanglement = get_min_quantum_entanglement(packages=packages, group_weight=group_weight)
 
-    print(f"Minimal quantum entanglement: {min_quantum_entanglement}")
+    print(f"Minimal quantum entanglement with {groups} groups: {min_quantum_entanglement}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt", 3)
     main("input.txt", 4)

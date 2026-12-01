@@ -1,7 +1,7 @@
 from collections import deque
 
 
-def main(elf_count: int):
+def main(elf_count: int) -> None:
     elfs = [_ + 1 for _ in range(elf_count)]
 
     while len(elfs) > 1:
@@ -50,5 +50,4 @@ def find_elf_opposite_stealing(elf_count: int) -> int:
 
 if __name__ == "__main__":
     main(elf_count=5)
-    print("")
     main(elf_count=3005290)

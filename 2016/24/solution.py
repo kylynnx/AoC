@@ -1,28 +1,29 @@
 from collections import defaultdict
 from itertools import combinations, permutations
 
+
 type Maze = list[str]
 type Point = tuple[int, int]
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         maze_lines = [_.strip("\n") for _ in f.readlines()]
 
     points_of_interest = get_points_of_interest(maze_lines)
     distances = get_differences_between_points(maze=maze_lines, points=points_of_interest)
-    shortest_one_way_distance = None
-    shortest_round_trip_distance = None
+    shortest_one_way_distance = 100000  # aka inf
+    shortest_round_trip_distance = 100000  # aka inf
     perms = list(permutations(_ for _ in points_of_interest.keys() if _ != "0"))
     iteniearies = [["0"] + list(_) for _ in perms]
 
     for itenieary in iteniearies:
         distance = get_distance_for_itenieary(distances=distances, itenieary=itenieary)
-        if shortest_one_way_distance is None or distance < shortest_one_way_distance:
+        if distance < shortest_one_way_distance:
             shortest_one_way_distance = distance
 
         round_trip_distance = distance + distances[itenieary[-1]]["0"]
-        if shortest_round_trip_distance is None or round_trip_distance < shortest_round_trip_distance:
+        if round_trip_distance < shortest_round_trip_distance:
             shortest_round_trip_distance = round_trip_distance
 
     print(f"In {shortest_one_way_distance} steps all points can be visited.")

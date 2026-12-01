@@ -4,13 +4,13 @@ from instruction import Instruction
 
 
 class Machine:
-    def __init__(self, instructions: list[Instruction], start_registers: dict[str, int]):
+    def __init__(self, instructions: list[Instruction], start_registers: dict[str, int]) -> None:
         self._registers = start_registers
         self._instructions = instructions
         self._instruction_length = len(instructions)
         self._cursor = 0
 
-    def run(self):
+    def run(self) -> None:
         while self._cursor < self._instruction_length:
             current_instruction = self._instructions[self._cursor]
             current_register = current_instruction.register
@@ -20,9 +20,10 @@ class Machine:
             self._cursor += cursor_delta
 
             if self._registers["b"] == 1:
-                return self._loop()
+                self._loop()
+                break
 
-    def _loop(self):
+    def _loop(self) -> None:
         reg_a = self._registers["a"]
         log_a = math.log(reg_a, 2)
         reg_b = 1

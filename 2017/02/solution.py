@@ -1,7 +1,7 @@
 from itertools import combinations
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         lines = [[int(n)  for n in _.strip("\n").split("\t")] for _ in f.readlines()]
 

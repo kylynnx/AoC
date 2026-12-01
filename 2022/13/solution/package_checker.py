@@ -16,7 +16,7 @@ class PackageChecker:
         return -1
 
     @staticmethod
-    def check_left_right(left, right):
+    def check_left_right(left, right) -> int:
         if isinstance(left, int) and isinstance(right, int):
             return PackageChecker.compare_ints(left, right)
 

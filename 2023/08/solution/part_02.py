@@ -1,14 +1,12 @@
 import math
 import re
-from typing import Optional
 
-from common_defintions import DirectionSet, Node, Graph, PATTERN_TYPE
+from common_defintions import DirectionSet, Node, Graph, StringPattern
 
 
 class MapEnsemble:
-    def __init__(self, filename: str, start_regex: PATTERN_TYPE = '[A-Z]{2}A',
-                 target_regex: PATTERN_TYPE = '[A-Z]{2}Z'):
-        with open(filename, 'r') as _f:
+    def __init__(self, filename: str, start_regex: StringPattern = r"[A-Z]{2}A", target_regex: StringPattern = r"[A-Z]{2}Z") -> None:
+        with open(filename, "r") as _f:
             direction_set = DirectionSet(_f.readline())
             _f.readline()
             nodes = [Node(_) for _ in _f.readlines()]
@@ -18,7 +16,7 @@ class MapEnsemble:
         self._graphs = [Graph(nodes=nodes, start_node=_) for _ in start_nodes]
         self._target_regex = target_regex
 
-    def find_least_common_steps_to(self, target_regex: Optional[PATTERN_TYPE] = None):
+    def find_least_common_steps_to(self, target_regex: StringPattern | None = None) -> int:
         if target_regex is None:
             target_regex = self._target_regex
 
@@ -33,15 +31,15 @@ class MapEnsemble:
 
         return math.lcm(*trips)
 
-    def reset(self):
+    def reset(self) -> None:
         for graph in self._graphs:
             graph.reset(None)
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     my_ensemble = MapEnsemble(filename)
     print(my_ensemble.find_least_common_steps_to())
 
 
-if __name__ == '__main__':
-    main('../input.txt')
+if __name__ == "__main__":
+    main("../input.txt")

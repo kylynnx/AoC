@@ -1,24 +1,15 @@
-from abc import abstractmethod
-from typing import Dict, Type, List
+from typing import Callable
 
 from range_gear import RangeGear
 
 
 class RangeWorkflow:
-    _name: str = None
-    __registered_workflows: Dict[str, Type['RangeWorkflow']] = {}
+    __registered_workflows = {}
 
-    def __init_subclass__(cls, **kwargs):
-        if cls._name is None:
-            raise ValueError('Must set `_name`')
-
-        RangeWorkflow.__registered_workflows[cls._name] = cls
+    @classmethod
+    def register(cls, name: str, process: Callable[[RangeGear], list[RangeGear]]) -> None:
+        RangeWorkflow.__registered_workflows[name] = process
 
     @staticmethod
-    @abstractmethod
-    def process(range_gear: RangeGear) -> List[RangeGear]:
-        pass
-
-    @staticmethod
-    def get(name: str) -> Type['RangeWorkflow']:
+    def get(name: str) -> Callable[[RangeGear], list[RangeGear]]:
         return RangeWorkflow.__registered_workflows[name]

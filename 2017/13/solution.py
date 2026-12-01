@@ -4,11 +4,11 @@ from math import gcd
 
 
 class FireWallLayer:
-    def __init__(self, depth: int, scan_range: int):
+    def __init__(self, depth: int, scan_range: int) -> None:
         self.depth = depth
         self.scan_range = scan_range
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Depth: {self.depth} - Range: {self.scan_range}"
 
     @property
@@ -16,8 +16,11 @@ class FireWallLayer:
         return self.depth * self.scan_range
 
     @classmethod
-    def from_string(cls, layer_string: str) -> "FireWallLayer":
+    def from_string(cls, layer_string: str) -> FireWallLayer:
         match = re.match(r"^([0-9]+): ([0-9]+)$", layer_string)
+
+        if match is None:
+            raise ValueError(f"Invalid layer string: {layer_string}")
 
         return cls(depth=int(match.group(1)), scan_range=int(match.group(2)))
 
@@ -79,7 +82,7 @@ def find_delay(layers: list[FireWallLayer]) -> int:
     return sorted(residues)[0]
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as file:
         layers = [FireWallLayer.from_string(_.strip()) for _ in file.readlines()]
 

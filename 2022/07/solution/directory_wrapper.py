@@ -1,46 +1,44 @@
-from typing import List
-
-
 class DirectoryWrapper:
-    def __init__(self):
+    def __init__(self) -> None:
         self._size = 0
         self._subdirectories = {}
 
-    def add_file(self, path: List[str], size: int):
+    def add_file(self, path: list[str], size: int) -> None:
         if len(path):
             sub_directory = path.pop(0)
 
             if sub_directory not in self._subdirectories:
                 raise ValueError(f"Subdirectory {sub_directory} does not exist")
 
-            return self._subdirectories[sub_directory].add_file(path, size)
-        self._size += size
+            self._subdirectories[sub_directory].add_file(path, size)
+        else:
+            self._size += size
 
-    def add_directory(self, path: List[str], directory: str):
+    def add_directory(self, path: list[str], directory: str) -> None:
         if len(path):
             sub_directory = path.pop(0)
 
             if sub_directory not in self._subdirectories:
                 raise ValueError(f"Subdirectory {sub_directory} does not exist")
 
-            return self._subdirectories[sub_directory].add_directory(path, directory)
-
-        self._subdirectories[directory] = DirectoryWrapper()
+            self._subdirectories[sub_directory].add_directory(path, directory)
+        else:
+            self._subdirectories[directory] = DirectoryWrapper()
 
     @property
-    def size(self):
+    def size(self) -> int:
         subdirectories_size = sum(_.size for _ in self._subdirectories.values())
         return subdirectories_size + self._size
 
     @property
-    def tree(self):
+    def tree(self) -> list[DirectoryWrapper]:
         _tree = [self]
 
-        for sudbir in self._subdirectories.values():
-            _tree += sudbir.tree
+        for subdir in self._subdirectories.values():
+            _tree += subdir.tree
 
         return _tree
 
     @property
-    def dir_count(self):
+    def dir_count(self) -> int:
         return 1 + sum([_.dir_count for _ in self._subdirectories.values()])

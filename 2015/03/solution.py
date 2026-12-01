@@ -16,7 +16,7 @@ def read_moves(filename: str) -> list[Move]:
     return moves
 
 
-def perform_move(x: int, y: int, move: Move) -> (int, int):
+def perform_move(x: int, y: int, move: Move) -> tuple[int, int]:
     match move:
         case Move.UP:
             return x, y + 1
@@ -30,7 +30,7 @@ def perform_move(x: int, y: int, move: Move) -> (int, int):
             raise ValueError(f"{x}, {y}, {move}")
 
 
-def get_moves_statistics(moves, visited_coordinates = None):
+def get_moves_statistics(moves, visited_coordinates = None) -> set[tuple[int, int]]:
     current_x = 0
     current_y = 0
 
@@ -44,25 +44,20 @@ def get_moves_statistics(moves, visited_coordinates = None):
     return visited_coordinates
 
 
-def main_one(moves: list[Move]):
-    print(len(get_moves_statistics(moves)))
+def main(filename: str) -> None:
+    moves = read_moves(filename)
 
+    visited_santa = len(get_moves_statistics(moves))
+    print(f"Santa delivers at least one present to {visited_santa} houses.")
 
-def main_two(moves: list[Move]):
     santa_moves = moves[::2]
     robot_moves = moves[1::2]
 
     visited_santa = get_moves_statistics(santa_moves)
-    visited = get_moves_statistics(robot_moves, visited_santa)
+    visited = len(get_moves_statistics(robot_moves, visited_santa))
 
-    print(len(visited))
-
-
-def main(filename: str):
-    moves = read_moves(filename)
-    main_one(moves)
-    main_two(moves)
+    print(f"Working with Robo-Santa at least one present is delivered to {visited} houses.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

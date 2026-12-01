@@ -3,30 +3,30 @@ from loadout import Loadout
 
 
 class Player(Combatant):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
 
         self._hit_points = 100
         self._loadout = None
 
     @property
-    def damage(self):
+    def damage(self) -> int:
         if self._loadout is not None:
             return self._damage + self._loadout.damage
 
         return self._damage
 
     @property
-    def armor(self):
+    def armor(self) -> int:
         if self._loadout is not None:
             return self._armor + self._loadout.armor
 
         return self._armor
 
-    def don_loadout(self, loadout: Loadout):
+    def don_loadout(self, loadout: Loadout) -> None:
         self._loadout = loadout
 
-    def doff_loadout(self):
+    def doff_loadout(self) -> None:
         self._loadout = None
 
     def beats(self, enemy: Combatant) -> bool:

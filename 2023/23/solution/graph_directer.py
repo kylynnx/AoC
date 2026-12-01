@@ -13,13 +13,16 @@
 #
 # Due to performance reasons we will restrict all nodes on the border to only move right and down. All other moves end
 # in a configuration where crossing the path is required.
-
-from typing import Tuple
+from typing import Callable
 
 from dijkstar import Graph
-
+from networkx import DiGraph
 
 from direction import Direction
+
+
+type Point = tuple[int, int]
+
 
 flip_direction = {
     Direction.DOWN: Direction.RIGHT,
@@ -29,9 +32,8 @@ flip_direction = {
 
 class GraphDirecter:
     @staticmethod
-    def direct(undirected_graph: Graph, start: Tuple[int, int], end: Tuple[int, int], graph_class, graph_class_keywords,
-               edge_set):
-        directed_graph = graph_class(**graph_class_keywords)
+    def direct(undirected_graph: Graph, start: Point, end: Point, edge_set: Callable[[DiGraph, Point, Point, int], None]) -> DiGraph:
+        directed_graph = DiGraph()
 
         undirected_data = undirected_graph.get_data()
 

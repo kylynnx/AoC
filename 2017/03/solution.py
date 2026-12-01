@@ -1,4 +1,4 @@
-def main(puzzle_input: int):
+def main(puzzle_input: int) -> None:
     distance = calculate_spiral_manhattan_distance(puzzle_input)
     print(f"The data needs to be carried {distance} steps.")
 
@@ -36,6 +36,7 @@ def calculate_spiral_manhattan_distance(puzzle_input: int) -> int:
     distance += sum(distance_deltas[:numbers_to_count])
 
     return distance
+
 
 if __name__ == "__main__":
     main(361527)

@@ -2,11 +2,11 @@ from lights import Lights
 
 
 class Button:
-    def __init__(self, toggles: set[int]):
+    def __init__(self, toggles: set[int]) -> None:
         self._toggles = toggles
 
     @property
-    def numeric(self):
+    def numeric(self) -> int:
         return sum(2 ** _ for _ in self._toggles)
 
     @property

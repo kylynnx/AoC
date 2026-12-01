@@ -9,20 +9,20 @@ class Aunt:
     _more_than = ["cats", "trees"]
     _less_than = ["pomeranians", "goldfish"]
 
-    def __init__(self, aunt_str: str):
+    def __init__(self, aunt_str: str) -> None:
         self.__setattr__("_id", self._get(name="Sue ", source=aunt_str))
         for attr in self._attributes:
             self.__setattr__(
                 f"_{attr}", self._get(name=f".+{attr}: ", source=aunt_str)
             )
 
-    def __getattribute__(self, item):
+    def __getattribute__(self, item) -> int:
         try:
             return super().__getattribute__(item)
-        except:
+        except AttributeError:
             return self.__getattribute__(f"_{item}")
 
-    def __eq__(self, other):
+    def __eq__(self, other) -> bool:
         for attr in self._attributes:
             self_attr = self.__getattribute__(attr)
             other_attr = getattr(other, attr)
@@ -35,7 +35,7 @@ class Aunt:
 
         return True
 
-    def range_match(self, other):
+    def range_match(self, other) -> bool:
         for attr in self._attributes:
             self_attr = self.__getattribute__(attr)
             other_attr = getattr(other, attr)
@@ -57,7 +57,7 @@ class Aunt:
         return True
 
     @staticmethod
-    def _get(name: str, source: str):
+    def _get(name: str, source: str) -> int | None:
         pattern = fr"{name}([0-9]+)(.+)?"
         match = re.match(pattern, source)
 
@@ -67,7 +67,7 @@ class Aunt:
         return None
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         aunts = [Aunt(_) for _ in f.readlines()]
 
@@ -83,7 +83,10 @@ def main(filename: str):
             match = aunt
             break
 
-    print(match.id)
+    if match is None:
+        print("Cannot determine which Aunt sent the gift.")
+    else:
+        print(f"The gift is from Aunt Sue {match.id}.")
 
     match = None
 
@@ -92,8 +95,11 @@ def main(filename: str):
             match = aunt
             break
 
-    print(match.id)
+    if match is None:
+        print("Cannot determine which Aunt sent the gift.")
+    else:
+        print(f"Using the correct interpretation, the gift came from Aunt Sue {match.id}.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

@@ -16,7 +16,7 @@ def stretch_hash(hash_string: str) -> str:
     return hash_string
 
 
-def setup_hashmap(salt: str, length: int, use_stretching: bool = False):
+def setup_hashmap(salt: str, length: int, use_stretching: bool = False) -> list[str]:
     hashmap = [get_hash_string(salt=salt, idx=_) for _ in range(length + 1)]
 
     if use_stretching:
@@ -25,7 +25,7 @@ def setup_hashmap(salt: str, length: int, use_stretching: bool = False):
     return hashmap
 
 
-def main(salt: str, use_stretching: bool = False):
+def main(salt: str, use_stretching: bool = False) -> None:
     found_one_time_pads = []
     idx = 0
     hashes = setup_hashmap(salt=salt, length=1000, use_stretching=use_stretching)
@@ -48,6 +48,6 @@ def main(salt: str, use_stretching: bool = False):
     print(f"The index searched for is {found_one_time_pads[-1]}.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("jlmsuwbz")
     main("jlmsuwbz", use_stretching=True)

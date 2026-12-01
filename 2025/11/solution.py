@@ -18,7 +18,7 @@ def load_graph(filename) -> DiGraph:
     return graph
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     graph = load_graph(filename)
 
     analytics_connections = count_paths(graph=graph, source="you", target="out")

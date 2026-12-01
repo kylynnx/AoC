@@ -1,7 +1,4 @@
-from typing import List, Tuple
-
-
-def load_config(filename: str) -> List[str]:
+def load_config(filename: str) -> list[str]:
     with open(filename, "r") as _f:
         return _f.readlines()
 
@@ -20,8 +17,7 @@ def recover_config_value(obscured_value: str) -> int:
     return config_value
 
 
-def decode_digits(obscured_config: List[str],
-                  replacements: List[Tuple[str, str]]) -> List[str]:
+def decode_digits(obscured_config: list[str], replacements: list[tuple[str, str]]) -> list[str]:
     if not replacements:
         return obscured_config
 
@@ -35,14 +31,14 @@ def decode_digits(obscured_config: List[str],
     return decoded_digits_config
 
 
-def main_part_one(obscured_config: List[str]) -> int:
+def main_part_one(obscured_config: list[str]) -> int:
     config_value_sum = 0
     for obscured_value in obscured_config:
         config_value_sum += recover_config_value(obscured_value)
     return config_value_sum
 
 
-def main_part_two(obscured_config: List[str]):
+def main_part_two(obscured_config: list[str]) -> int:
     replacements = [
         ("twone", "21"),
         ("oneight", "18"),
@@ -75,5 +71,5 @@ def main(filename: str):
     print(f"Sum of config values {sum_part_two} including spelled digits.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("./input.txt")

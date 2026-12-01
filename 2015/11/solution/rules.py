@@ -1,8 +1,8 @@
 import string
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 
 
-class Rule:
+class Rule(ABC):
     @classmethod
     @abstractmethod
     def check(cls, word: str) -> bool:

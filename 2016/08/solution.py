@@ -1,16 +1,17 @@
 import re
 import string
 
+
 from pyfiglet import Figlet
 
 
 class Display:
-    def __init__(self, width, height):
+    def __init__(self, width: int, height: int) -> None:
         self._width = width
         self._height = height
         self._grid = [False] * self._width * self._height
 
-    def __str__(self):
+    def __str__(self) -> str:
         display_string = ""
 
         for position in range(len(self._grid)):
@@ -20,25 +21,26 @@ class Display:
 
         return display_string
 
-    def read_display_segment(self, width: int, start: int):
+    def read_display_segment(self, width: int, start: int) -> str:
         segment_string = ""
+
         for n_row in range(self._height):
             row_offset = n_row * self._width
             line_start = start + row_offset
             line_end = line_start + width
             segment_string += "".join(["#" if _ else " " for _ in self._grid[line_start:line_end]]) + "\n"
+
         return segment_string
 
-
     @property
-    def lit_pixels(self):
+    def lit_pixels(self) -> int:
         return sum(self._grid)
 
     @property
-    def width(self):
+    def width(self) -> int:
         return self._width
 
-    def execute_command(self, command: str):
+    def execute_command(self, command: str) -> None:
         if "rect" in command:
             self._execute_rect(command)
         elif "row" in command:
@@ -46,8 +48,12 @@ class Display:
         else:
             self._execute_column_rotation(command)
 
-    def _execute_rect(self, command: str):
+    def _execute_rect(self, command: str) -> None:
         match = re.search(r"rect (\d+)x(\d+)", command)
+
+        if match is None:
+            raise ValueError("Invalid rect")
+
         width = int(match.group(1))
         height = int(match.group(2))
 
@@ -55,13 +61,13 @@ class Display:
             for n_vertical in range(height):
                 self._grid[n_horizontal + n_vertical * self._width] = True
 
-    def _read_row(self, y: int):
+    def _read_row(self, y: int) -> list[bool]:
         return self._grid[y * self._width:(y + 1) * self._width]
 
-    def _write_row(self, y: int, content: list[bool]):
+    def _write_row(self, y: int, content: list[bool]) -> None:
         self._grid[y * self._width:(y + 1) * self._width] = content
 
-    def _execute_row_rotation(self, command: str):
+    def _execute_row_rotation(self, command: str) -> None:
         match = re.search(r"rotate row y=(\d+) by (\d+)", command)
         target_row = int(match.group(1))
         rotation = int(match.group(2))
@@ -69,14 +75,18 @@ class Display:
         entries = entries[-rotation:] + entries[:-rotation]
         self._write_row(y=target_row, content=entries)
 
-    def _read_column(self, x: int):
+    def _read_column(self, x: int) -> list[bool]:
         return self._grid[x::self._width]
 
-    def _write_column(self, x: int, content: list[bool]):
+    def _write_column(self, x: int, content: list[bool]) -> None:
         self._grid[x::self._width] = content
 
-    def _execute_column_rotation(self, command: str):
+    def _execute_column_rotation(self, command: str) -> None:
         match = re.search(r"rotate column x=(\d+) by (\d+)", command)
+
+        if match is None:
+            raise ValueError("Invalid column rotation")
+
         target_column = int(match.group(1))
         rotation = int(match.group(2))
         entries = self._read_column(target_column)
@@ -84,7 +94,7 @@ class Display:
         self._write_column(x=target_column, content=entries)
 
 
-def create_character_lookup():
+def create_character_lookup() -> dict[str, str]:
     # more fonts here: http://www.figlet.org/examples.html
     figlet = Figlet(font="5x7")
     char_lookup = {}
@@ -118,12 +128,12 @@ def read_display(display: Display, letter_width: int = 5, character_lookup: dict
         else:
             print("Could not find letter")
             print(letter)
-            print(character_lookup[solution[n_letter]])
             break
+
     return result
 
 
-def main(width: int, height: int, command_file: str, read: bool = True):
+def main(width: int, height: int, command_file: str, read: bool = True) -> None:
     with open(command_file) as f:
         commands = [_.strip("\n") for _ in f.readlines()]
 
@@ -139,8 +149,7 @@ def main(width: int, height: int, command_file: str, read: bool = True):
         print(f"This display reads '{display_text}'.")
 
 
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     main(width=7, height=3, command_file="test.txt", read=False)
     print("\n\n")
     main(width=50, height=6, command_file="input.txt")

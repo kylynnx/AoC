@@ -3,37 +3,40 @@ from collections.abc import Callable
 
 
 class BaseMachine:
-    def __init__(self):
+    def __init__(self) -> None:
         self._registers: dict[str, int] = defaultdict(int)
 
-    def get_value(self, value: str) -> int:
+    def get_value(self, value: str | int) -> int:
+        if isinstance(value, int):
+            return value
+
         try:
             return int(value)
         except ValueError:
             return self._registers[value]
 
-    def set(self, register: str, value: str | int):
+    def set(self, register: str, value: str | int) -> int:
         self._registers[register] = self.get_value(value)
 
         return 1
 
 
-    def add(self, register: str, value: str | int):
+    def add(self, register: str, value: str | int) -> int:
         self._registers[register] += self.get_value(value)
 
         return 1
 
-    def mul(self, register: str, value: str | int):
+    def mul(self, register: str, value: str | int) -> int:
         self._registers[register] *= self.get_value(value)
 
         return 1
 
-    def mod(self, register: str, value: str | int):
+    def mod(self, register: str, value: str | int) -> int:
         self._registers[register] %= self.get_value(value)
 
         return 1
 
-    def jgz(self, register: str | int, value: str | int):
+    def jgz(self, register: str | int, value: str | int) -> int:
         if self.get_value(register) > 0:
             return self.get_value(value)
 
@@ -41,24 +44,24 @@ class BaseMachine:
 
 
 class SoloMachine(BaseMachine):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.signal = None
         self.received = False
 
-    def snd(self, register: str):
+    def snd(self, register: str) -> int:
         self.signal = self.get_value(register)
 
         return 1
 
-    def rcv(self, register: str):
+    def rcv(self, register: str) -> int | None:
         if self.get_value(register) != 0:
             self.received = True
             return None
 
         return 1
 
-    def run(self, program: list[str]):
+    def run(self, program: list[str]) -> None:
         pointer = 0
 
         while 0 <= pointer < len(program):
@@ -73,7 +76,7 @@ class SoloMachine(BaseMachine):
 
 
 class DuetMachine(BaseMachine):
-    def __init__(self, pid: int):
+    def __init__(self, pid: int) -> None:
         super().__init__()
         self.waiting =  False
         self._pid = pid
@@ -82,13 +85,13 @@ class DuetMachine(BaseMachine):
         self.send_count = 0
         self.pointer = 0
 
-    def snd(self, register: str, target: Callable[[int], None]):
+    def snd(self, register: str, target: Callable[[int], None]) -> int:
         self.send_count += 1
         target(self._registers[register])
 
         return 1
 
-    def rcv(self, register: str):
+    def rcv(self, register: str) -> int:
         if self._queue:
             self._registers[register] = self._queue.pop(0)
             self.waiting = False
@@ -98,10 +101,10 @@ class DuetMachine(BaseMachine):
         self.waiting = True
         return 0
 
-    def queue(self, value: int):
+    def queue(self, value: int) -> None:
         self._queue.append(value)
 
-    def execute(self, program: list[str], receiver: Callable[[int], None]):
+    def execute(self, program: list[str], receiver: Callable[[int], None]) -> None:
         if self.pointer < 0 or self.pointer >= len(program):
             self.waiting = True
             return
@@ -114,7 +117,7 @@ class DuetMachine(BaseMachine):
             self.pointer += getattr(self, command)(register, *value)
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         program = [_.strip() for _ in f.readlines()]
 

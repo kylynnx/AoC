@@ -2,23 +2,24 @@ from enum import Enum
 
 
 class HexCoordinate:
-    def __init__(self, q, r, s):
+    def __init__(self, q: int, r: int, s: int) -> None:
         self.q = q
         self.r = r
         self.s = s
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"q={self.q}, r={self.r}, s={self.s}"
 
-    def __add__(self, other: "HexCoordinate") -> "HexCoordinate":
+    def __add__(self, other: HexCoordinate) -> HexCoordinate:
         return HexCoordinate(self.q + other.q, self.r + other.r, self.s + other.s)
 
-    def __sub__(self, other: "HexCoordinate") -> "HexCoordinate":
+    def __sub__(self, other: HexCoordinate) -> HexCoordinate:
         return HexCoordinate(self.q - other.q, self.r - other.r, self.s - other.s)
 
     @property
     def distance_to_origin(self) -> int:
         return max(abs(self.q), abs(self.r), abs(self.s))
+
 
 class Direction(Enum):
     n = HexCoordinate(q=0, r=-1, s=1)
@@ -29,7 +30,7 @@ class Direction(Enum):
     nw = HexCoordinate(q=-1, r=0, s=1)
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         directions = [Direction[_] for _ in f.read().strip().split(",")]
 

@@ -9,7 +9,7 @@ class Direction(Enum):
     RIGHT = (0, 1)
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         grid = [[node for node in row.strip("\n")] + [" "] for row in f.readlines()]
 

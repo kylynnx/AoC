@@ -1,7 +1,7 @@
 from math import prod
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         content = f.read()
 

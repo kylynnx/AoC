@@ -2,11 +2,12 @@ import re
 import string
 from itertools import combinations
 
+
 abba_partials = None
 bab_partials = None
 
 
-def get_abba_partials():
+def get_abba_partials() -> list[str]:
     global abba_partials
     if abba_partials is None:
         abba_combinations = list(combinations(string.ascii_lowercase, 2))
@@ -17,7 +18,7 @@ def get_abba_partials():
     return abba_partials
 
 
-def get_bab_partials():
+def get_bab_partials() -> list[str]:
     global bab_partials
 
     if bab_partials is None:
@@ -62,7 +63,7 @@ def supports_ssl(ip: str) -> bool:
     return len(set(_ for _ in outside_aba if f"{_[1]}{_[:-1]}" in inside_bab)) > 0
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         ips = [_.strip("\n") for _ in f.readlines()]
 
@@ -72,9 +73,10 @@ def main(filename: str):
         count_tls_ips += supports_tls(ip)
         count_ssl_ips += supports_ssl(ip)
 
-    print(f"Part 1: {count_tls_ips}")
-    print(f"Part 2: {count_ssl_ips}")
+    print(f"TLS is supported by {count_tls_ips} IPs.")
+    print(f"SSL is supported by {count_ssl_ips} IPs.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    main("test.txt")
     main("input.txt")

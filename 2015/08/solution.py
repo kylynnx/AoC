@@ -32,7 +32,7 @@ def replace_escaped_quotes(memory_string: str) -> str:
     return new_string
 
 
-def main_one(memory_strings: list[str]) -> int:
+def decode(memory_strings: list[str]) -> int:
     clean_strings = []
     for memory_string in memory_strings:
         clean_strings.append(
@@ -50,7 +50,7 @@ def main_one(memory_strings: list[str]) -> int:
     return clean_length
 
 
-def main_two(memory_strings: list[str]) -> int:
+def encode(memory_strings: list[str]) -> int:
     clean_strings = []
 
     for memory_string in memory_strings:
@@ -64,12 +64,14 @@ def main_two(memory_strings: list[str]) -> int:
     return clean_length
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     memory_strings = read_memory_strings(filename)
     full_length = sum(len(_) for _ in memory_strings)
-    print(full_length - main_one(memory_strings))
-    print(main_two(memory_strings) - full_length)
+
+    print(f"Part 1: {full_length - decode(memory_strings)}")
+    print(f"Part 2: {encode(memory_strings) - full_length}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    main("test.txt")
     main("input.txt")

@@ -7,7 +7,7 @@ class Direction(Enum):
     LEFT = (-1, 0)
     RIGHT = (1, 0)
 
-    def __lt__(self, other):
+    def __lt__(self, other) -> bool:
         return True
 
 

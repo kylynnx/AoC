@@ -1,5 +1,5 @@
 class Ingredient:
-    def __init__(self, capacity: int, durability: int, flavor: int, texture: int, calories: int):
+    def __init__(self, capacity: int, durability: int, flavor: int, texture: int, calories: int) -> None:
         self._capacity = capacity
         self._durability = durability
         self._flavor = flavor
@@ -7,27 +7,27 @@ class Ingredient:
         self._calories = calories
 
     @property
-    def capacity(self):
+    def capacity(self) -> int:
         return self._capacity
 
     @property
-    def durability(self):
+    def durability(self) -> int:
         return self._durability
 
     @property
-    def flavor(self):
+    def flavor(self) -> int:
         return self._flavor
 
     @property
-    def texture(self):
+    def texture(self) -> int:
         return self._texture
 
     @property
-    def calories(self):
+    def calories(self) -> int:
         return self._calories
 
 
-def main(use_calorie_gate: bool):
+def main(use_calorie_gate: bool) -> None:
     sprinkles = Ingredient(capacity=2, durability=0, flavor=-2, texture=0, calories=3)
     butterscotch = Ingredient(capacity=0, durability=5, flavor=-3, texture=0, calories=3)
     chocolate = Ingredient(capacity=0, durability=0, flavor=5, texture=-1, calories=8)
@@ -84,7 +84,7 @@ def main(use_calorie_gate: bool):
                     if score > best_score:
                         best_score = score
 
-    print(best_score)
+    print(f"Part {1 + use_calorie_gate}: {best_score}")
 
 
 if __name__ == "__main__":

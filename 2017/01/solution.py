@@ -8,7 +8,7 @@ def count_matches(digits: list[int], offset: int = 1) -> int:
     return matches
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         digits = [int(_) for _ in f.read().strip("\n")]
     print(f"The first captcha solution is {count_matches(digits)}.")

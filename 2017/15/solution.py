@@ -1,27 +1,30 @@
+from typing import Iterator
+
+
 class NumberGenerator:
-    def __init__(self, factor: int, modulus: int, start: int):
+    def __init__(self, factor: int, modulus: int, start: int) -> None:
         self.factor = factor
         self.modulus = modulus
         self.prev = start
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[int]:
         return self
 
-    def __next__(self):
+    def __next__(self) -> int:
         return self._next()
 
-    def _next(self):
+    def _next(self) -> int:
         next_number = (self.prev * self.factor) % self.modulus
         self.prev = next_number
         return next_number
 
 
 class MultipleNumberGenerator(NumberGenerator):
-    def __init__(self, base: int, factor: int, modulus: int, start: int):
+    def __init__(self, base: int, factor: int, modulus: int, start: int) -> None:
         super().__init__(factor=factor, modulus=modulus, start=start)
         self.base = base
 
-    def _next(self):
+    def _next(self) -> int:
         next_number = super()._next()
         while not next_number % self.base == 0:
             next_number = super()._next()
@@ -29,7 +32,7 @@ class MultipleNumberGenerator(NumberGenerator):
         return next_number
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as file:
         start_a, start_b = [int(_.strip().split(" ")[-1]) for _ in file.readlines()]
 
@@ -61,5 +64,5 @@ def main(filename: str):
 
 
 if __name__ == "__main__":
-    # main("test.txt")
+    main("test.txt")
     main("input.txt")

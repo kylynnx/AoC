@@ -1,7 +1,7 @@
 import re
 
 
-def main():
+def main() -> None:
     initial_value = 1
     constant = 14 * 182
 
@@ -11,7 +11,6 @@ def main():
         initial_value += 1
 
     print(f"The smallest positive integer to achieve the clock signal is {initial_value}.")
-
 
 
 if __name__ == "__main__":

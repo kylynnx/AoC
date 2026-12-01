@@ -10,19 +10,19 @@ class Direction(Enum):
 
 
 class GardenMap:
-    def __init__(self, filename: str):
-        with open(filename, 'r') as _f:
-            self._ground = [_.strip('\n') for _ in _f.readlines()]
+    def __init__(self, filename: str) -> None:
+        with open(filename, "r") as _f:
+            self._ground = [_.strip("\n") for _ in _f.readlines()]
 
         self._dim_y = len(self._ground)
         self._dim_x = len(self._ground[0])
         self._start = (self._dim_x // 2, self._dim_y // 2)
 
     @property
-    def dim_x(self):
+    def dim_x(self) -> int:
         return self._dim_x
 
-    def count_reached_after_steps(self, steps: int):
+    def count_reached_after_steps(self, steps: int) -> int:
         _visited = set()
 
         _stack = []
@@ -47,7 +47,7 @@ class GardenMap:
             for direction in list(Direction):
                 next_x, next_y = point[0] + direction.value[0], point[1] + direction.value[1]
 
-                if self._ground[next_y % self._dim_y][next_x % self._dim_x] == '#':
+                if self._ground[next_y % self._dim_y][next_x % self._dim_x] == "#":
                     continue
 
                 heappush(_stack, (step_count + 1, (next_x, next_y)))
@@ -55,9 +55,10 @@ class GardenMap:
         return reached_count
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     garden_map = GardenMap(filename)
-    print(garden_map.count_reached_after_steps(64))
+    reached_plots = garden_map.count_reached_after_steps(64)
+    print(f"After 64 steps {reached_plots} garden plots are reached.")
 
     # Turns out the number of tiles reached grows quadratic in how many borders between two former maps are crossed.
     # A crossing happens every `dimension` steps. Apart from the first, as we are starting in the middle. Then all the
@@ -83,8 +84,8 @@ def main(filename: str):
         )
     )
 
-    print(reached_count)
+    print(f"After {steps} a total of {reached_count} plots are reachable.")
 
 
-if __name__ == '__main__':
-    main('./input.txt')
+if __name__ == "__main__":
+    main("input.txt")

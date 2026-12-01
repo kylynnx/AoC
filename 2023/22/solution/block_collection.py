@@ -1,12 +1,10 @@
-from typing import Set
-
 from block_factory import BlockFactory
 
 
 class BlockCollection:
-    def __init__(self, filename: str):
-        with open(filename, 'r') as _f:
-            blocks = [BlockFactory.produce(_.strip('\n')) for _ in _f.readlines()]
+    def __init__(self, filename: str) -> None:
+        with open(filename, "r") as _f:
+            blocks = [BlockFactory.produce(_.strip("\n")) for _ in _f.readlines()]
         blocks.sort()
 
         self._blocks = blocks
@@ -17,7 +15,7 @@ class BlockCollection:
         self._supported_by_map = {}
         self._falling_blocks = None
 
-    def _let_gravity_act(self):
+    def _let_gravity_act(self) -> None:
         _new_blocks = []
 
         for block in self._blocks:
@@ -46,7 +44,7 @@ class BlockCollection:
 
         self._blocks = _new_blocks
 
-    def _set_support_maps(self):
+    def _set_support_maps(self) -> None:
         max_z = max(self._height_map.keys())
         min_z = min(self._height_map.keys())
         check_z = max_z
@@ -76,7 +74,7 @@ class BlockCollection:
             check_z -= 1
 
     @property
-    def removable_blocks(self):
+    def removable_blocks(self) -> int:
         if self._removable_blocks is None:
             if not self._supports_map:
                 self._set_support_maps()
@@ -90,7 +88,7 @@ class BlockCollection:
         return self._removable_blocks
 
     @property
-    def falling_blocks(self):
+    def falling_blocks(self) -> int:
         if self._falling_blocks is None:
             if not self._supported_by_map:
                 self._set_support_maps()
@@ -99,7 +97,7 @@ class BlockCollection:
             current_index = max_index
             falling_sum = 0
 
-            def count_falling_blocks(block_index: int, falling_indices: Set[int] = None) -> Set[int]:
+            def count_falling_blocks(block_index: int, falling_indices: set[int] | None = None) -> set[int]:
                 if falling_indices is None:
                     falling_indices = set()
                     is_first_block = True

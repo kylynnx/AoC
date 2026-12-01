@@ -3,7 +3,7 @@ from utility import deserialize_map_string
 from path_finder import MinimalDistancePathFinder, MaximalDistancePathFinder
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         map_entries = [deserialize_map_string(_.strip("\n")) for _ in f.readlines()]
 
@@ -15,11 +15,12 @@ def main(filename: str):
     maximal_path_finder = MaximalDistancePathFinder()
 
     minimal_path_finder.find_path(city_map)
-    print(minimal_path_finder.optimal_distance)
+    print(f"Shortest distance: {minimal_path_finder.optimal_distance}")
 
     maximal_path_finder.find_path(city_map)
-    print(maximal_path_finder.optimal_distance)
+    print(f"Longest distance: {maximal_path_finder.optimal_distance}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    main("../test.txt")
     main("../input.txt")

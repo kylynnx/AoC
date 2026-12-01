@@ -2,6 +2,7 @@ from base_spell import BaseSpell
 from game_state_change import GameStateChange
 from spell_type import SpellType
 
+
 increase_armor = GameStateChange(player_armor_change=7)
 decrease_armor = GameStateChange(player_armor_change=-7)
 

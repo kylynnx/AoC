@@ -1,12 +1,12 @@
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         banks = [load_bank(_.strip()) for _ in f.readlines()]
 
     optimal_joltage = sum(get_optimal_joltage(_) for _ in banks)
     print(f"The optimal joltage is {optimal_joltage}.")
 
-    enahnced_optimal_joltage = sum(get_optimal_joltage(_, digits=12) for _ in banks)
-    print(f"With 12 batteries per bank the optimal joltage is {enahnced_optimal_joltage}.")
+    enhanced_optimal_joltage = sum(get_optimal_joltage(_, digits=12) for _ in banks)
+    print(f"With 12 batteries per bank the optimal joltage is {enhanced_optimal_joltage}.")
 
 
 def load_bank(labels: str) -> list[int]:

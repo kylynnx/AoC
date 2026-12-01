@@ -12,7 +12,7 @@ class ManifoldType(Enum):
 
 
 class Manifold:
-    def __init__(self, filename: str):
+    def __init__(self, filename: str) -> None:
         with open(filename) as f:
             content = [_.strip() for _ in f.readlines()]
 
@@ -31,7 +31,7 @@ class Manifold:
 
         self._trace()
 
-    def _trace(self):
+    def _trace(self) -> None:
         timelines_to_reach = defaultdict(int)
         timelines_to_reach[self.source_position] = 1
 
@@ -54,9 +54,9 @@ class Manifold:
         )
 
     @property
-    def active_beam_splitters(self):
+    def active_beam_splitters(self) -> int:
         return sum(_.is_active for _ in self._beam_splitters.values())
 
     @property
-    def timelines(self):
+    def timelines(self) -> int:
         return self._timelines

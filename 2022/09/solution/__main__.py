@@ -1,24 +1,23 @@
 from rope import Rope
 from move import Move
 
-from coordinate import Coordinate
 
-
-def main(filename: str):
+def main(filename: str) -> None:
     rope = Rope(length=2)
     long_rope = Rope(length=10)
 
     with open(filename) as _f:
-        move_strings = [_.strip('\n') for _ in _f.readlines()]
+        move_strings = [_.strip("\n") for _ in _f.readlines()]
 
     for move_string in move_strings:
         move = Move(move_string=move_string)
         rope.move(move)
         long_rope.move(move)
 
-    print(rope.tail_visit_count)
-    print(long_rope.tail_visit_count)
+    print(f"The tail of the short rope visits {rope.tail_visit_count} positions.")
+    print(f"The tail of the long rope visits {long_rope.tail_visit_count} positions.")
 
 
-if __name__ == '__main__':
-    main('../input.txt')
+if __name__ == "__main__":
+    main("../test.txt")
+    main("../input.txt")

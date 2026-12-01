@@ -3,7 +3,7 @@ from move import Move
 
 
 class Rope:
-    def __init__(self, length: int = 2):
+    def __init__(self, length: int = 2) -> None:
         self._length = length
         self._tail_visits = set()
         self._positions = []
@@ -14,7 +14,7 @@ class Rope:
 
         self._tail_visits.add(self._positions[-1])
 
-    def step(self, step: Coordinate):
+    def step(self, step: Coordinate) -> None:
         self._step_count += 1
         self._positions[0] += step
 
@@ -25,17 +25,17 @@ class Rope:
 
         self._tail_visits.add(self._positions[-1])
 
-    def move(self, move: Move):
+    def move(self, move: Move) -> None:
         for step in move.steps:
             self.step(step)
 
     @staticmethod
-    def links_touching(left: Coordinate, right: Coordinate):
+    def links_touching(left: Coordinate, right: Coordinate) -> bool:
         delta = left - right
         return abs(delta.x) <= 1 and abs(delta.y) <= 1
 
     @classmethod
-    def follow_previous_link(cls, follower: Coordinate, leader: Coordinate):
+    def follow_previous_link(cls, follower: Coordinate, leader: Coordinate) -> Coordinate:
         if cls.links_touching(follower, leader):
             return follower
 

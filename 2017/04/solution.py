@@ -1,4 +1,4 @@
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         lines = [_.strip("\n") for _ in f.readlines()]
 

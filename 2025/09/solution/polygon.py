@@ -5,7 +5,7 @@ from point import Point
 
 
 class Polygon:
-    def __init__(self, points: list[Point]):
+    def __init__(self, points: list[Point]) -> None:
         self._points = points
         self._perimeter: set[Point] = set()
 

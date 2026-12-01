@@ -8,13 +8,14 @@ def main(password: str):
     while not password_checker.check(password):
         password = PasswordGenerator.generate(password)
 
-    print(password)
+    print(f"Santa's next password: '{password}'")
 
     password = PasswordGenerator.generate(password)
     while not password_checker.check(password):
         password = PasswordGenerator.generate(password)
-    print(password)
+
+    print(f"And the one thereafter: '{password}'")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("hxbxwxba")

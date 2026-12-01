@@ -6,7 +6,7 @@ from shop import Shop
 
 class ShopFactory:
     @staticmethod
-    def open_shop(armors_file: str, rings_file: str, weapons_file: str):
+    def open_shop(armors_file: str, rings_file: str, weapons_file: str) -> Shop:
         armors = ShopFactory.load_equipment_file(armors_file)
         armors.append(Equipment(armor=0, damage=0, cost=0))  # not wearing armor is a choice
         rings = ShopFactory.load_equipment_file(rings_file)

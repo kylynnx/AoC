@@ -2,7 +2,7 @@ from elements import Coordinate, Directions
 from element_array import ElementArray
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     _energy_levels = []
     array = ElementArray(filename=filename)
 
@@ -36,8 +36,9 @@ def main(filename: str):
         _energy_levels.append(array.energization)
         array.reset()
 
-    print(max(_energy_levels))
+    print(f"In the optimal configuration {max(_energy_levels)} tiles are energized.")
 
 
-if __name__ == '__main__':
-    main(filename='../input.txt')
+if __name__ == "__main__":
+    main("../test.txt")
+    main("../input.txt")

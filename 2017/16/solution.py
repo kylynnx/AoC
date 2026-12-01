@@ -1,7 +1,7 @@
 import string
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename, "r") as f:
         commands = [_ for _ in f.read().strip().split(",")]
 
@@ -17,11 +17,11 @@ def main(filename: str):
             line = execute_command(command=command, line=line)
         steps += 1
 
-    print(f"After their dance the programs are in this order: `{permutation_map[1]}`")
-    print(f"The order after one billion dances is {permutation_map[1e9 % steps]}.")
+    print(f"After their dance the programs are in this order: '{permutation_map[1]}'")
+    print(f"The order after one billion dances is '{permutation_map[1e9 % steps]}'.")
 
 
-def execute_command(command: str, line: list) -> list:
+def execute_command(command: str, line: list[str]) -> list[str]:
     command_id, args = command[:1], command[1:]
 
     match command_id:

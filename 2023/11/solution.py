@@ -1,62 +1,60 @@
 from itertools import combinations
 
-GALAXY_STRING = '#'
-
 
 class Vector:
-    def __init__(self, x: int, y: int):
+    def __init__(self, x: int, y: int) -> None:
         self._x = x
         self._y = y
 
     @property
-    def x(self):
+    def x(self) -> int:
         return self._x
 
     @property
-    def y(self):
+    def y(self) -> int:
         return self._y
 
-    def expand_x(self, value: int = 1):
+    def expand_x(self, value: int = 1) -> None:
         self._x += value
 
-    def expand_y(self, value: int = 1):
+    def expand_y(self, value: int = 1) -> None:
         self._y += value
 
-    def __sub__(self, other: 'Vector') -> 'Vector':
+    def __sub__(self, other: Vector) -> Vector:
         if not isinstance(other, Vector):
-            raise TypeError(f'Not implemented for type {type(other)}')
+            return NotImplemented
 
         return Vector(x=self._x - other.x, y=self._y - other.y)
 
-    def __add__(self, other: 'Vector') -> 'Vector':
+    def __add__(self, other: Vector) -> Vector:
         if not isinstance(other, Vector):
-            raise TypeError(f'Not implemented for type {type(other)}')
+            return NotImplemented
 
         return Vector(x=self._x + other.x, y=self._y + other.y)
 
-    def abs(self):
+    def abs(self) -> int:
         return abs(self._x) + abs(self._y)
 
 
 class Universe:
-    def __init__(self, filename: str):
+    def __init__(self, filename: str, galaxy_string: str = "#") -> None:
         _current_y = 0
 
         self._galaxies = []
         self._expand_rows = []
 
-        with open(filename, 'r') as _f:
+        with open(filename, "r") as _f:
             universe_rows = _f.readlines()
             _dim_columns = len(universe_rows[0]) - 1
 
         for universe_row in universe_rows:
-            universe_row.strip('\n')
+            universe_row.strip("\n")
 
-            if GALAXY_STRING not in universe_row:
+            if galaxy_string not in universe_row:
                 self._expand_rows.append(_current_y)
             else:
                 for point_index, point_str in enumerate(universe_row):
-                    if point_str == GALAXY_STRING:
+                    if point_str == galaxy_string:
                         self._galaxies.append(Vector(x=point_index, y=_current_y))
 
             _current_y += 1
@@ -65,7 +63,7 @@ class Universe:
         self._is_expanded = False
         self._cumulative_distance = None
 
-    def expand(self, multiplier: int = 2):
+    def expand(self, multiplier: int = 2) -> None:
         if self._is_expanded:
             return
 
@@ -83,7 +81,7 @@ class Universe:
             self._galaxies.append(galaxy)
 
     @property
-    def cumulative_distance(self):
+    def cumulative_distance(self) -> int:
         if self._cumulative_distance is None:
             _distance = 0
             for g1, g2 in combinations(self._galaxies, 2):
@@ -92,18 +90,15 @@ class Universe:
         return self._cumulative_distance
 
 
-def main_part_1(filename: str):
+def main(filename: str) -> None:
     universe = Universe(filename)
     universe.expand()
-    print(universe.cumulative_distance)
+    print(f"The total distance is {universe.cumulative_distance}")
 
-
-def main_part_2(filename: str):
     universe = Universe(filename)
     universe.expand(1000000)
-    print(universe.cumulative_distance)
+    print(f"Taking the actual age into account the distance is {universe.cumulative_distance}")
 
 
-if __name__ == '__main__':
-    main_part_1('./input.txt')
-    main_part_2('./input.txt')
+if __name__ == "__main__":
+    main("input.txt")

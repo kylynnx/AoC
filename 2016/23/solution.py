@@ -1,7 +1,8 @@
 import string
 from collections.abc import Callable
 
-def noop(**_):
+
+def noop(**_) -> int:
     return 1
 
 
@@ -12,7 +13,7 @@ def faculty(value: int) -> int:
     return value * faculty(value - 1)
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         instructions = [_.strip("\n") for _ in f.readlines()]
 
@@ -27,7 +28,7 @@ def main(filename: str):
     print(f"When the first machine halts, register a = {result}")
 
     # Figured out that after a certain point this machine calculates the faculty of the input and adds a constant.
-    # Couldn't be bothered to programmatically analysing the instructions and introducing a `mul` instruction.
+    # Couldn't be bothered to programmatically analyzing the instructions and introducing a `mul` instruction.
     offset = result - faculty(initial_value)
     second = faculty(12) + offset
     print(f"When the second machine halts, register a = {second}")

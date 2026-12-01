@@ -1,7 +1,7 @@
 import re
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         program_strings = [_.strip("\n") for _ in f.readlines()]
 
@@ -15,7 +15,7 @@ def main(filename: str):
 
 
 class Program:
-    def __init__(self, name: str, weight: int, children: list[str]):
+    def __init__(self, name: str, weight: int, children: list[str]) -> None:
         self._name = name
         self._weight = weight
         self._children = children
@@ -38,6 +38,10 @@ def load_programs(program_strings: list) -> dict[str, Program]:
 
     for program_string in program_strings:
         match = re.match(r"([a-z]+) \((\d+)\)", program_string)
+
+        if match is None:
+            raise ValueError(f"Invalid program string: {program_string}")
+
         name = match.group(1)
         weight = int(match.group(2))
 

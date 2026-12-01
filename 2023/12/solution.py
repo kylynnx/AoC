@@ -1,16 +1,15 @@
 from enum import Enum
 from functools import cache
-from typing import Tuple
 
 
 class SpringState(Enum):
-    OPERATIONAL = '.'
-    DAMAGED = '#'
-    UNKNOWN = '?'
+    OPERATIONAL = "."
+    DAMAGED = "#"
+    UNKNOWN = "?"
 
 
-def unfold(springs: str, damaged_groups: Tuple[int, ...], factor: int = 5) -> Tuple[str, Tuple[int, ...]]:
-    springs = '?'.join(springs for _ in range(factor))
+def unfold(springs: str, damaged_groups: tuple[int, ...], factor: int = 5) -> tuple[str, tuple[int, ...]]:
+    springs = "?".join(springs for _ in range(factor))
     new_groups = ()
     for i in range(factor):
         new_groups += damaged_groups
@@ -19,7 +18,7 @@ def unfold(springs: str, damaged_groups: Tuple[int, ...], factor: int = 5) -> Tu
 
 
 @cache
-def check_string(springs: str, damaged_groups: Tuple[int, ...], current_group_length: int):
+def check_string(springs: str, damaged_groups: tuple[int, ...], current_group_length: int) -> int:
     if not springs:
         if len(damaged_groups) > 1:
             return 0
@@ -59,25 +58,28 @@ def check_string(springs: str, damaged_groups: Tuple[int, ...], current_group_le
                     current_group_length=current_group_length
                 )
             )
+        case _:
+            raise ValueError(f"Unknown springs state {springs[0]}")
 
 
-def main(filename: str):
-    with open(filename, 'r') as _f:
+def main(filename: str) -> None:
+    with open(filename, "r") as _f:
         record_lines = _f.readlines()
 
     _combinations = 0
     _unfolded_combinations = 0
 
     for record in record_lines:
-        spring_string, damaged_groups_string = record.split(' ')
-        damaged_groups = tuple(int(_) for _ in damaged_groups_string.split(','))
+        spring_string, damaged_groups_string = record.split(" ")
+        damaged_groups = tuple(int(_) for _ in damaged_groups_string.split(","))
         _combinations += check_string(spring_string, damaged_groups, 0)
         unfolded_string, unfolded_groups = unfold(spring_string, damaged_groups)
         _unfolded_combinations += check_string(unfolded_string, unfolded_groups, 0)
 
-    print(_combinations)
-    print(_unfolded_combinations)
+    print(f"There are {_combinations} different combinations.")
+    print(f"Unfolding first, the number of combinations grows to {_unfolded_combinations}.")
 
 
-if __name__ == '__main__':
-    main('./input.txt')
+if __name__ == "__main__":
+    main("test.txt")
+    main("input.txt")

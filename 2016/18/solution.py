@@ -1,4 +1,4 @@
-def main(first_row: str, rows: int):
+def main(first_row: str, rows: int) -> None:
     safe_tiles = first_row.count(".")
     row_count = 1
     current_row = first_row
@@ -32,11 +32,6 @@ def get_next_row(row: str) -> str:
 
 if __name__ == "__main__":
     main(first_row=".^^.^.^^^^", rows=10)
-    main(
-        first_row="...^^^^^..^...^...^^^^^^...^.^^^.^.^.^^.^^^.....^.^^^...^^^^^^.....^.^^...^^^^^...^.^^^.^^......^^^^",
-        rows=40,
-    )
-    main(
-        first_row="...^^^^^..^...^...^^^^^^...^.^^^.^.^.^^.^^^.....^.^^^...^^^^^^.....^.^^...^^^^^...^.^^^.^^......^^^^",
-        rows=400000,
-    )
+    input_row = "...^^^^^..^...^...^^^^^^...^.^^^.^.^.^^.^^^.....^.^^^...^^^^^^.....^.^^...^^^^^...^.^^^.^^......^^^^"
+    main(first_row=input_row, rows=40)
+    main(first_row=input_row, rows=400000)

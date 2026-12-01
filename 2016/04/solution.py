@@ -4,6 +4,10 @@ from functools import cmp_to_key
 
 def read_room_name_checksum_and_sector_id(line: str) -> tuple[str, str, int]:
     match = re.match(r"([a-z-]+)-(\d{3})\[([a-z]+)]", line)
+
+    if match is None:
+        raise ValueError(f"Invalid room description {line}")
+
     name = match.group(1)
     sector_id = int(match.group(2))
     checksum = match.group(3)
@@ -16,7 +20,6 @@ def sort_key(left: tuple[int, str], right: tuple[int, str]) -> int:
         return right[0] - left[0]
 
     return ord(left[1]) - ord(right[1])
-
 
 
 def calculate_checksum(name: str) -> str:
@@ -41,7 +44,7 @@ def decrypt(name: str, sector_id: int) -> str:
     return decrypted[:-1]
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         rooms = [read_room_name_checksum_and_sector_id(_) for _ in f.readlines()]
 
@@ -51,12 +54,13 @@ def main(filename: str):
         if checksum == calculate_checksum(name):
             id_sum += sector_id
             real_rooms.append((name, sector_id))
-    print(id_sum)
+
+    print(f"Sector ID sum: {id_sum}")
 
     for name, sector_id in real_rooms:
         decrypted_name = decrypt(name, sector_id)
         if any(_  in decrypted_name for _ in ("north", "pole", "christmas",)):
-            print(f"{decrypted_name} -> {sector_id}")
+            print(f"The storage is named {decrypted_name} in sector {sector_id}")
 
 
 if __name__ == '__main__':

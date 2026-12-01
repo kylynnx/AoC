@@ -1,28 +1,33 @@
 from enum import Enum
-from typing import Dict, Tuple, Type, Union, List
-
-MAZE_TYPE = Union[Type['Pipe'], Type['Start'], Type['Ground']]
 
 
 class Cardinal(Enum):
-    NORTH = 'north'
-    EAST = 'east'
-    SOUTH = 'south'
-    WEST = 'west'
+    NORTH = "north"
+    EAST = "east"
+    SOUTH = "south"
+    WEST = "west"
 
 
-class Ground:
+class MazeType:
     @classmethod
-    def contains(cls, _item):
+    def contains(cls, item: Coordinate) -> bool:
         return False
 
+    @classmethod
+    def lookup(cls, cardinal: Cardinal) -> Move:
+        raise NotImplementedError()
 
-class Start:
+
+class Ground(MazeType):
+    pass
+
+
+class Start(MazeType):
     pass
 
 
 class Coordinate:
-    def __init__(self, x: int, y: int):
+    def __init__(self, x: int, y: int) -> None:
         self._x = x
         self._y = y
 
@@ -34,7 +39,7 @@ class Coordinate:
     def y(self) -> int:
         return self._y
 
-    def __add__(self, other: 'Coordinate'):
+    def __add__(self, other: Coordinate) -> Coordinate:
         return Coordinate(x=self._x + other.x, y=self._y + other.y)
 
 
@@ -45,19 +50,19 @@ go_west = Coordinate(x=-1, y=0)
 
 
 class Move:
-    def __init__(self, coordinate: Coordinate, cardinal: Cardinal):
+    def __init__(self, coordinate: Coordinate, cardinal: Cardinal) -> None:
         self._cardinal = cardinal
         self._coordinate = coordinate
 
     @property
-    def cardinal(self):
+    def cardinal(self) -> Cardinal:
         return self._cardinal
 
     @property
-    def coordinate(self):
+    def coordinate(self) -> Coordinate:
         return self._coordinate
 
-    def __add__(self, other: 'Move'):
+    def __add__(self, other: Move) -> Move:
         # attention: Non-commutative
         return Move(
             coordinate=self.coordinate + other.coordinate,
@@ -65,19 +70,22 @@ class Move:
         )
 
 
-class Pipe:
-    _connection_lookup: Dict[Cardinal, Tuple[int, int]] = None
+class Pipe(MazeType):
+    _connection_lookup: dict[Cardinal, Move] | None = None
 
-    def __init_subclass__(cls, **kwargs):
-        if not cls._connection_lookup:
-            raise ValueError('Must set `_connection_lookup`')
-
-    @classmethod
-    def contains(cls, item: Coordinate):
-        return item in cls._connection_lookup
+    def __init_subclass__(cls, **kwargs) -> None:
+        if cls._connection_lookup is None:
+            raise ValueError("Must set `_connection_lookup`")
 
     @classmethod
-    def lookup(cls, cardinal: Cardinal):
+    def contains(cls, item: Coordinate) -> bool:
+        return cls._connection_lookup is not None and item in cls._connection_lookup
+
+    @classmethod
+    def lookup(cls, cardinal: Cardinal) -> Move:
+        if cls._connection_lookup is None:
+            raise ValueError("Must set `_connection_lookup`")
+
         return cls._connection_lookup[cardinal]
 
 
@@ -125,61 +133,58 @@ class FPipe(Pipe):
 
 class PipeFactory:
     @staticmethod
-    def produce(pipe_string: str) -> MAZE_TYPE:
+    def produce(pipe_string: str) -> type[MazeType]:
         match pipe_string:
-            case '|':
+            case "|":
                 return VerticalPipe
-            case '-':
+            case "-":
                 return HorizontalPipe
-            case 'L':
+            case "L":
                 return LPipe
-            case 'J':
+            case "J":
                 return JPipe
-            case '7':
+            case "7":
                 return SevenPipe
-            case 'F':
+            case "F":
                 return FPipe
-            case 'S':
+            case "S":
                 return Start
             case _:
                 return Ground
 
 
-STARTING_NAME = 'S'
-
-
 class Maze:
-    def __init__(self, filename: str):
+    def __init__(self, filename: str) -> None:
         self._maze = []
-        with open(filename, 'r') as _f:
+        with open(filename, "r") as _f:
             pipe_rows = _f.readlines()
 
         self._starting_position = (None, None)
         self._max_distance = None
 
         for pipe_row in pipe_rows:
-            pipe_row.strip('\n')
+            pipe_row.strip("\n")
             self._maze += [PipeFactory.produce(_) for _ in pipe_row]
 
-            if STARTING_NAME in pipe_row:
+            if "S" in pipe_row:
                 self._x_dim = len(pipe_row)
                 self._starting_position = Coordinate(*self.to_cartesian(self._maze.index(Start)))
 
         self._max_lexic = len(self._maze)
 
-    def to_cartesian(self, lexic_index: int) -> Tuple[int, int]:
+    def to_cartesian(self, lexic_index: int) -> tuple[int, int]:
         return lexic_index % self._x_dim, lexic_index // self._x_dim
 
     def to_lexic(self, coordinate: Coordinate) -> int:
         return (coordinate.y * self._x_dim) + coordinate.x
 
-    def __contains__(self, item: Coordinate):
+    def __contains__(self, item: Coordinate) -> bool:
         return 0 <= self.to_lexic(item) < self._max_lexic
 
-    def _get(self, coordinate: Coordinate) -> MAZE_TYPE:
+    def _get(self, coordinate: Coordinate) -> MazeType:
         return self._maze[self.to_lexic(coordinate)]
 
-    def _get_start_moves(self) -> List[Move]:
+    def _get_start_moves(self) -> list[Move]:
         _start_moves = []
 
         potential_moves = (
@@ -191,7 +196,7 @@ class Maze:
                     _start_moves.append(Move(coordinate=use_cord, cardinal=cardinal))
 
         if len(_start_moves) > 2:
-            raise ValueError('Too many start connections')
+            raise ValueError("Too many start connections")
 
         return _start_moves
 

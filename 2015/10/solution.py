@@ -24,7 +24,7 @@ def step(input_value: str) -> str:
     return result
 
 
-def part(start_value: str, step_count: int):
+def part(start_value: str, step_count: int) -> str:
     next_step = start_value
 
     for _ in range(step_count):
@@ -33,12 +33,13 @@ def part(start_value: str, step_count: int):
     return next_step
 
 
-def main():
+def main() -> None:
     result_one = part("1321131112", 40)
-    print(len(result_one))
+    print(f"Part 1: {len(result_one)}")
+
     result_two = part(result_one, 10)
-    print(len(result_two))
+    print(f"Part 2: {len(result_two)}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

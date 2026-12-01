@@ -1,5 +1,5 @@
 class State:
-    def __init__(self, name: str, value_map: dict[int, int], state_map: dict[int, str], direction_map: dict[int, int]):
+    def __init__(self, name: str, value_map: dict[int, int], state_map: dict[int, str], direction_map: dict[int, int]) -> None:
         self.name = name
         self.value_map = value_map
         self.state_map = state_map

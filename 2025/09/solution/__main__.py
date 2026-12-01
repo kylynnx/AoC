@@ -2,7 +2,7 @@ from point import Point
 from polygon import Polygon
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         points = [Point(*(int(_) for _ in line.split(","))) for line in f.readlines()]
 

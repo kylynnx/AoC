@@ -2,6 +2,7 @@ import re
 from collections import defaultdict
 from enum import Enum
 
+
 type action_type =  tuple[int, int]
 type actions_type = dict[int, tuple[action_type, actions_type]]
 type chips_type = dict[int, set[int]]
@@ -12,7 +13,7 @@ class OutputType(Enum):
     OUTPUT = "output"
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         instructions = [_.strip("\n") for _ in f.readlines()]
 
@@ -74,12 +75,16 @@ def get_starting_values(instructions) -> chips_type:
     return starting_chips
 
 
-def get_bot_actions(instructions):
+def get_bot_actions(instructions: list[str]) -> actions_type:
     action_instructions = [_ for _ in instructions if "gives" in _]
 
     bot_actions = {}
     for instruction in action_instructions:
         match = re.match(r"bot (\d+) gives low to ([a-z]+) (\d+) and high to ([a-z]+) (\d+)", instruction)
+
+        if match is None:
+            raise ValueError("Invalid bot string")
+
         actor_id = int(match.group(1))
         low_type = OutputType(match.group(2))
         low_id = int(match.group(3))
@@ -90,7 +95,7 @@ def get_bot_actions(instructions):
     return bot_actions
 
 
-def handle_action(action: action_type, value: int, chips: chips_type, outputs: dict[int, int]):
+def handle_action(action: action_type, value: int, chips: chips_type, outputs: dict[int, int]) -> None:
     target_type, target_id = action
 
     if target_type is OutputType.OUTPUT:
@@ -100,5 +105,5 @@ def handle_action(action: action_type, value: int, chips: chips_type, outputs: d
     chips[target_id].add(value)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

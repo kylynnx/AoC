@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from enum import Enum
 
+
 key_lookup_rectangular = {
     0: "7",
     1: "8",
@@ -12,6 +13,7 @@ key_lookup_rectangular = {
     1 + 2j: "1",
     2 + 2j: "3",
 }
+
 
 key_lookup_diamond = {
     2j: "1",
@@ -37,7 +39,7 @@ class Instruction(Enum):
     D = -1j
 
 
-def load_instructions(filename: str) -> list:
+def load_instructions(filename: str) -> list[str]:
     with open(filename) as f:
         return [_.strip("\n") for _ in f.readlines()]
 
@@ -59,7 +61,7 @@ def remove_excess_instructions(instruction: str, max_count: int = 2) -> str:
     return shortened_instruction
 
 
-def clean_instructions(instructions: list, max_count: int = 2) -> list:
+def clean_instructions(instructions: list, max_count: int = 2) -> list[str]:
     return [remove_excess_instructions(_, max_count=max_count) for _ in instructions]
 
 
@@ -96,14 +98,14 @@ def follow_instruction(starting_point: complex, instruction: str,
     return starting_point
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     instructions = load_instructions(filename)
 
     cleaned_instructions = clean_instructions(instructions)
     result = follow_instructions(
         instructions=cleaned_instructions, key_lookup=key_lookup_rectangular, starting_point=1 + 1j
     )
-    print(result)
+    print(f"The bathroom code is {result}.")
 
     cleaned_instructions = clean_instructions(instructions, max_count=4)
     result = follow_instructions(
@@ -112,8 +114,8 @@ def main(filename: str):
         starting_point=-2,
         gauge=gauge_position_diamond,
     )
-    print(result)
+    print(f"The **correct** bathroom code is {result}.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

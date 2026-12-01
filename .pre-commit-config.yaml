@@ -6,3 +6,4 @@ repos:
         args:
           - --what-to-show-on-right-side=checkmark
           - --auto-add-tiles-to-git=amend
+          - --count-as-solved-when=both

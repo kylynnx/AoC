@@ -1,4 +1,4 @@
-def main(key: str):
+def main(key: str) -> None:
     used_spaces = 0
     grid = {}
     for row in range(128):
@@ -17,7 +17,7 @@ def main(key: str):
 
 
 # copied from day 10... should refactor at some point
-def calc_dense_knot_hash(input_string: str, knot_size: int = 256):
+def calc_dense_knot_hash(input_string: str, knot_size: int = 256) -> str:
     dense_lengths = get_ascii_lengths(input_string)
     knot = list(range(knot_size))
     current_position = 0

@@ -1,5 +1,4 @@
 import math
-from typing import List
 
 
 def modified_ceil(value: float) -> int:
@@ -19,7 +18,7 @@ def modified_floor(value: float) -> int:
 
 
 class Race:
-    def __init__(self, racing_time: int, record_distance: int):
+    def __init__(self, racing_time: int, record_distance: int) -> None:
         self._racing_time = racing_time
         self._record_distance = record_distance
 
@@ -34,7 +33,7 @@ class Race:
 
 
 class Tournament:
-    def __init__(self, racing_times: List[str], record_distances: List[str]):
+    def __init__(self, racing_times: list[str], record_distances: list[str]) -> None:
         races = []
         for racing_time, record_distance in zip(racing_times, record_distances):
             races.append(Race(racing_time=int(racing_time), record_distance=int(record_distance)))
@@ -43,36 +42,37 @@ class Tournament:
         self._winning_chances = None
 
     @property
-    def races(self):
+    def races(self) -> list[Race]:
         return self._races
 
     @property
-    def race_winning_chances(self):
+    def race_winning_chances(self) -> list[int]:
         return [_.winning_chances for _ in self._races]
 
     @property
-    def cumulated_winning_chances(self):
-        if not self._winning_chances:
+    def cumulated_winning_chances(self) -> int:
+        if self._winning_chances is None:
             self._winning_chances = math.prod([_.winning_chances for _ in self._races])
 
         return self._winning_chances
 
 
-def main(filename: str):
-    with open(filename, 'r') as _f:
+def main(filename: str) -> None:
+    with open(filename, "r") as _f:
         racing_time_line = _f.readline()
         record_distance_line = _f.readline()
 
     part_01_racing_times = racing_time_line.split()[1:]
     part_01_record_distances = record_distance_line.split()[1:]
     tournament = Tournament(racing_times=part_01_racing_times, record_distances=part_01_record_distances)
-    print(tournament.cumulated_winning_chances)
+    print(f"The product of all winning chances is {tournament.cumulated_winning_chances}.")
 
     part_02_racing_time = int(''.join(part_01_racing_times))
     part_02_record_distance = int(''.join(part_01_record_distances))
     race = Race(racing_time=part_02_racing_time, record_distance=part_02_record_distance)
-    print(race.winning_chances)
+    print(f"There is {race.winning_chances} different ways of winning the race.")
 
 
-if __name__ == '__main__':
-    main('./input.txt')
+if __name__ == "__main__":
+    main("./test.txt")
+    main("./input.txt")

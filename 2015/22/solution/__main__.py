@@ -6,7 +6,8 @@ from poison import Poison
 from recharge import Recharge
 from shield import Shield
 
-def main(boss_hp: int, boss_dmg: int, player_hp: int, player_mana: int, is_hard_mode: bool = False):
+
+def main(boss_hp: int, boss_dmg: int, player_hp: int, player_mana: int, is_hard_mode: bool = False) -> None:
     available_spells = [Drain, MagicMissile, Poison, Recharge, Shield]
     initial_state = GameState(
         boss_hp=boss_hp,
@@ -17,8 +18,10 @@ def main(boss_hp: int, boss_dmg: int, player_hp: int, player_mana: int, is_hard_
         is_hard_mode=is_hard_mode,
     )
     least_mana_win = find_least_mana_win(initial_state)
-    print(least_mana_win.mana_spent)
-    print(least_mana_win.spells_cast)
+    print(
+        f"In {"hard" if is_hard_mode else "easy"} mode the least amount of mana spend to win is "
+        f"{least_mana_win.mana_spent}."
+    )
 
 
 if __name__ == "__main__":

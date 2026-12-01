@@ -1,24 +1,20 @@
-from abc import abstractmethod
-from typing import Type
+from typing import Callable
 
 from final_type import FinalType
 from gear import Gear
 
 
 class Workflow:
-    _name: str = None
-    __registered_rules = {}
+    __registered_processes = {}
 
-    def __init_subclass__(cls, **kwargs):
-        if not cls._name:
-            raise ValueError('Must set `_name`')
-        Workflow.__registered_rules[cls._name] = cls
+    @classmethod
+    def register(cls, name: str, process: Callable[[Gear], FinalType]) -> None:
+        Workflow.__registered_processes[name] = process
 
     @staticmethod
-    def get(name: str) -> Type['Workflow']:
-        return Workflow.__registered_rules[name]
+    def get(name: str) -> Callable[[Gear], FinalType]:
+        return Workflow.__registered_processes[name]
 
     @staticmethod
-    @abstractmethod
     def process(gear: Gear) -> FinalType:
-        pass
+        raise NotImplementedError("Must implement `process`")

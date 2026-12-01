@@ -1,32 +1,32 @@
 class IDRange:
-    def __init__(self, start, end):
+    def __init__(self, start, end) -> None:
         self.start = start
         self.end = end
 
     def __contains__(self, item: int) -> bool:
         return self.start <= item <= self.end
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"({self.start}, {self.end})"
 
-    def ids(self):
+    def ids(self) -> list[int]:
         return list(range(self.start, self.end + 1))
 
 
 class InvalidIDRange:
-    def __init__(self, length: int, repetitions: int = 2):
+    def __init__(self, length: int, repetitions: int = 2) -> None:
         self.factor = sum(10 ** (_ * length) for _ in range(repetitions))
         self.start = 10 ** (length - 1) * self.factor
         self.end = (10 ** length - 1) * self.factor
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"{self.factor}, ({self.start}, {self.end})"
 
     def __contains__(self, item: int) -> bool:
         return item % self.factor == 0 and self.start <= item <= self.end
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename, "r") as f:
         id_ranges = [
             IDRange(*[int(value) for value in id_range.split("-")]) for id_range in f.read().split(',')

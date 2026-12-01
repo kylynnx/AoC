@@ -1,18 +1,17 @@
 import operator
-from typing import Tuple, List, Optional, Set
 
 from sensor import Sensor
 
 
 class SensorArray:
-    def __init__(self, filename: str):
+    def __init__(self, filename: str) -> None:
         with open(filename) as _f:
             sensor_lines = _f.readlines()
 
         self._sensors = [Sensor(_) for _ in sensor_lines]
 
     def get_forbidden_beacon_ranges(
-            self, y: int, lower_bound: Optional[int] = None, upper_bound: Optional[int] = None) -> List[Tuple[int, int]]:
+            self, y: int, lower_bound: int | None = None, upper_bound: int | None = None) -> list[tuple[int, int]]:
         forbidden_position_ranges = []
 
         for sensor in self._sensors:
@@ -23,8 +22,8 @@ class SensorArray:
         return self._collapse_ranges(forbidden_position_ranges)
 
     def count_forbidden_beacon_positions(
-            self, y: int, lower_bound: Optional[int] = None, upper_bound: Optional[int] = None,
-            exclude_beacons: Optional[bool] = True) -> int:
+            self, y: int, lower_bound: int | None = None, upper_bound: int | None = None,
+            exclude_beacons: bool = True) -> int:
         collapsed_ranges = self.get_forbidden_beacon_ranges(y=y, lower_bound=lower_bound, upper_bound=upper_bound)
 
         count_forbidden = 0
@@ -38,17 +37,13 @@ class SensorArray:
         return count_forbidden
 
     @staticmethod
-    def _collapse_ranges(old_ranges: List[Tuple[int, int]]) -> List[Tuple[int, int]]:
+    def _collapse_ranges(old_ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
         old_ranges = sorted(old_ranges, key=operator.itemgetter(0))
         new_ranges = []
 
         current_start, current_end = old_ranges[0]
 
         for old_range in old_ranges[1:]:
-            if current_start is None:
-                current_start, current_end = old_range
-                continue
-
             start, end = old_range
             if start <= current_end:
                 if end > current_end:
@@ -61,7 +56,7 @@ class SensorArray:
 
         return new_ranges
 
-    def get_beacons_at(self, y: int, lower_bound: Optional[int] = None, upper_bound: Optional[int] = None) -> Set[int]:
+    def get_beacons_at(self, y: int, lower_bound: int | None = None, upper_bound: int | None = None) -> set[int]:
         if lower_bound is not None and upper_bound is not None:
             return set(
                 _.beacon_position[0] for _ in self._sensors
@@ -70,7 +65,7 @@ class SensorArray:
         else:
             return set(_.beacon_position[0] for _ in self._sensors if _.beacon_position[1] == y)
 
-    def find_allowed_beacon_coordinates(self, lower_bound: int, upper_bound: int) -> Tuple[int, int]:
+    def find_allowed_beacon_coordinates(self, lower_bound: int, upper_bound: int) -> tuple[int, int]:
         allowed_range = range(lower_bound, upper_bound + 1)
         len_allowed_range = len(allowed_range)
 

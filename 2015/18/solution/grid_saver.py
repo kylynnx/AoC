@@ -1,12 +1,13 @@
 from PIL import Image
+from PIL.Image import Image as ImageType
 from light_grid import LightGrid
 
 
 
 class GridSaver:
     @staticmethod
-    def grid_to_image(grid: LightGrid) -> Image:
-        image = Image.new('L', (grid.dim_x, grid.dim_y), 'white')
+    def grid_to_image(grid: LightGrid) -> ImageType:
+        image = Image.new("L", (grid.dim_x, grid.dim_y), "white")
 
         for current_y in range(grid.dim_y):
             for current_x in range(grid.dim_x):
@@ -16,7 +17,7 @@ class GridSaver:
         return image
 
     @staticmethod
-    def animate_grid(grid: LightGrid, steps: int, filename: str, stuck_corners: bool = False):
+    def animate_grid(grid: LightGrid, steps: int, filename: str, stuck_corners: bool = False) -> None:
         frames = [GridSaver.grid_to_image(grid)]
         for _ in range(steps):
             grid.advance_single_step(stuck_corners)

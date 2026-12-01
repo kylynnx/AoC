@@ -7,15 +7,18 @@ from block_base import BlockBase
 class BlockFactory:
     @staticmethod
     def produce(block_string: str) -> Block:
-        match = re.match(r'(\d{1,4}),(\d{1,4}),(\d{1,4})~(\d{1,4}),(\d{1,4}),(\d{1,4})', block_string)
+        block_match = re.match(r"(\d{1,4}),(\d{1,4}),(\d{1,4})~(\d{1,4}),(\d{1,4}),(\d{1,4})", block_string)
 
-        start_x = int(match.group(1))
-        start_y = int(match.group(2))
-        height = int(match.group(3))
+        if block_match is None:
+            raise ValueError("Invalid block string")
 
-        end_x = int(match.group(4))
-        end_y = int(match.group(5))
-        length = int(match.group(6)) - height + 1
+        start_x = int(block_match.group(1))
+        start_y = int(block_match.group(2))
+        height = int(block_match.group(3))
+
+        end_x = int(block_match.group(4))
+        end_y = int(block_match.group(5))
+        length = int(block_match.group(6)) - height + 1
 
         return Block(
             base=BlockBase(

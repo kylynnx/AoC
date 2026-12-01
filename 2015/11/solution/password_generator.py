@@ -22,7 +22,7 @@ class PasswordGenerator:
         return new_password
 
     @classmethod
-    def increase_letter(cls, letter: str) -> (str, bool):
+    def increase_letter(cls, letter: str) -> tuple[str, bool]:
         current_index = cls._letters.index(letter)
         new_index = (current_index + 1) % cls._range
 

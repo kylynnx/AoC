@@ -1,7 +1,7 @@
 from machine_factory import MachineFactory
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         machines = [MachineFactory.build(_.strip()) for _ in f.readlines()]
 

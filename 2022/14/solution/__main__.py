@@ -1,13 +1,16 @@
 from cave import Cave
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     cave = Cave(filename)
+
     cave.fill_bottomless()
-    print(cave.sand_count - 1)
+    print(f"This cave can hold {cave.sand_count - 1} grains of sand.")
+
     cave.fill()
-    print(cave.sand_count)
+    print(f"Taking the floor into account the cave can hold {cave.sand_count} grains.")
 
 
 if __name__ == "__main__":
-    main('../input.txt')
+    main("../test.txt")
+    main("../input.txt")

@@ -2,7 +2,7 @@ from equipment import Equipment
 
 
 class Loadout:
-    def __init__(self, armor: Equipment, rings: tuple[Equipment, Equipment], weapon: Equipment):
+    def __init__(self, armor: Equipment, rings: tuple[Equipment, Equipment], weapon: Equipment) -> None:
         self._armor = armor
         self._rings = rings
         self._weapon = weapon

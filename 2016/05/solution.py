@@ -1,7 +1,7 @@
 from hashlib import md5
 
 
-def find_password_in_order(door_id: str):
+def find_password_in_order(door_id: str) -> str:
     password = ""
 
     index = 0
@@ -16,7 +16,7 @@ def find_password_in_order(door_id: str):
     return password
 
 
-def find_password_without_order(door_id: str):
+def find_password_without_order(door_id: str) -> str:
     password: list[str] = ["_"] * 8
 
     index = 0
@@ -35,9 +35,10 @@ def find_password_without_order(door_id: str):
 
     return "".join(password)
 
-def main(door_id: str):
-    print(find_password_in_order(door_id))
-    print(find_password_without_order(door_id))
+
+def main(door_id: str) -> None:
+    print(f"The password decrypted in order is '{find_password_in_order(door_id)}'.")
+    print(f"Decrypting without order gives the password '{find_password_without_order(door_id)}'.")
 
 
 if __name__ == "__main__":

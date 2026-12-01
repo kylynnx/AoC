@@ -3,20 +3,24 @@ from collections import defaultdict
 
 
 class Machine:
-    def __init__(self):
+    def __init__(self) -> None:
         self._registers = defaultdict(int)
         self._max_value_overall = 0
 
     @property
-    def max_register_value(self):
+    def max_register_value(self) -> int:
         return max(self._registers.values())
 
     @property
-    def max_value_overall(self):
+    def max_value_overall(self) -> int:
         return self._max_value_overall
 
     def handle_instruction(self, instruction: str):
         match = re.match(r"^([a-z]+) (inc|dec) (-?\d+) if ([a-z]+) ([!><=]+) (-?\d+)$", instruction)
+
+        if match is None:
+            raise ValueError(f"Invalid instruction: {instruction}")
+
         target_register = match.group(1)
         operation = match.group(2)
         value = int(match.group(3))
@@ -43,14 +47,14 @@ class Machine:
 
         return self._registers[register] != value
 
-    def _execute(self, register: str, operation: str, value: int):
+    def _execute(self, register: str, operation: str, value: int) -> None:
         if operation == "inc":
             self._registers[register] += value
         else:
             self._registers[register] -= value
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         instructions = [_.strip() for _ in f.readlines()]
 

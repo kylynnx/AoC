@@ -4,19 +4,19 @@ from state import State
 
 
 class TuringMachine:
-    def __init__(self):
+    def __init__(self) -> None:
         self.state_map: dict[str, State] = {}
         self.tape = defaultdict(int)
         self.cursor = 0
 
     @property
-    def checksum(self):
+    def checksum(self) -> int:
         return sum(self.tape.values())
 
-    def register_state(self, state: State):
+    def register_state(self, state: State) -> None:
         self.state_map[state.name] = state
 
-    def run(self, starting_state: str, steps: int):
+    def run(self, starting_state: str, steps: int) -> None:
         step = 0
 
         current_state = starting_state

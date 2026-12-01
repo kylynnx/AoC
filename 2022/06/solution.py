@@ -1,5 +1,6 @@
 def find_marker(comm_string: str, marker_length: int) -> int:
     current_start = 0
+
     while current_start < len(comm_string) - marker_length:
         received_letters = comm_string[current_start:current_start + marker_length]
         if len(received_letters) == len(set(received_letters)):
@@ -7,15 +8,20 @@ def find_marker(comm_string: str, marker_length: int) -> int:
 
         current_start += 1
 
+    return -1
 
-def main(filename: str):
+
+def main(filename: str) -> None:
     with open(filename) as _f:
-        communications = [_.strip('\n') for _ in _f.readlines()]
+        communication = _f.read().strip()
 
-    for communication in communications:
-        print(find_marker(communication, marker_length=4))
-        print(find_marker(communication, marker_length=14))
+    start_of_packet_marker_position = find_marker(communication, marker_length=4)
+    print(f"The first start-of-packet marker is at position {start_of_packet_marker_position}.")
+
+    start_of_message_marker_position = find_marker(communication, marker_length=14)
+    print(f"The first start-of-message marker is at position {start_of_message_marker_position}.")
 
 
-if __name__ == '__main__':
-    main('input.txt')
+if __name__ == "__main__":
+    main("test.txt")
+    main("input.txt")

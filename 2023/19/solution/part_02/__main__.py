@@ -4,14 +4,15 @@ from range_workflow import RangeWorkflow
 from range_workflow_factory import RangeWorkflowFactory
 
 
-def main(filename: str):
-    with open(filename, 'r') as _f:
+def main(filename: str) -> None:
+    with open(filename, "r") as _f:
         content = _f.read()
-        workflow_strings, _ = content.split('\n\n')
+        workflow_strings, _ = content.split("\n\n")
 
-    _workflows = [RangeWorkflowFactory.deserialize(_) for _ in workflow_strings.split('\n')]
+    for workflow in workflow_strings.split("\n"):
+        RangeWorkflowFactory.deserialize(workflow)
 
-    in_workflow = RangeWorkflow.get('in')
+    in_workflow = RangeWorkflow.get("in")
     start = RangeGear(
         x_range=AttributeRange(start=1, end=4001),
         m_range=AttributeRange(start=1, end=4001),
@@ -19,9 +20,11 @@ def main(filename: str):
         s_range=AttributeRange(start=1, end=4001),
         target=None
     )
-    accepted = in_workflow.process(start)
-    print(sum([_.combinations for _ in accepted]))
+    accepted = in_workflow(start)
+    accepted_combinations = sum([_.combinations for _ in accepted])
+    print(f"In total {accepted_combinations} are accepted by the elves.")
 
 
-if __name__ == '__main__':
-    main('../../input.txt')
+if __name__ == "__main__":
+    main("../../test.txt")
+    main("../../input.txt")

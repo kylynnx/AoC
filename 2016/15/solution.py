@@ -1,7 +1,7 @@
 import re
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         disc_strings = f.readlines()
 
@@ -29,11 +29,14 @@ def main(filename: str):
     print(f"Second button press at t={find_time_by_chinese_remainder_theorem(numbers, remainders)}s.")
 
 
-
 def get_discs(disc_strings: list[str]) -> list[tuple[int, int]]:
     discs = []
     for line in disc_strings:
         match = re.match(r"Disc #\d has (\d+) positions; at time=0, it is at position (\d+).", line)
+
+        if match is None:
+            raise ValueError("Invalid disc string")
+
         discs.append((int(match.group(2)), int(match.group(1))))
 
     return discs
@@ -62,5 +65,5 @@ def find_time_by_chinese_remainder_theorem(numbers: list[int], remainders: list[
     return result % prod
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main(filename="input.txt")

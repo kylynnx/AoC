@@ -1,4 +1,4 @@
-def main(steps: int, insertions: int = 2017):
+def main(steps: int, insertions: int = 2017) -> None:
     buffer = [0, 1]
     current = 1
     count_insertions = 1

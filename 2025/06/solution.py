@@ -7,7 +7,7 @@ class Operator(Enum):
     MULTIPLY = "*"
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         *raw_lines, operators = [_.replace("\n", "") for _ in f.readlines()]
 

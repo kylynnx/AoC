@@ -1,8 +1,9 @@
 import re
+from typing import Self
 
 
 class Node:
-    def __init__(self, x: int, y: int, used: int, available: int, usage: int):
+    def __init__(self, x: int, y: int, used: int, available: int, usage: int) -> None:
         self._x = x
         self._y = y
         self._used = used
@@ -45,7 +46,7 @@ class Node:
         return self._has_goal_data
 
     @has_goal_data.setter
-    def has_goal_data(self, value: bool):
+    def has_goal_data(self, value: bool) -> None:
         self._has_goal_data = value
 
     @property
@@ -53,14 +54,14 @@ class Node:
         return self._is_target
 
     @is_target.setter
-    def is_target(self, value: bool):
+    def is_target(self, value: bool) -> None:
         self._is_target = value
 
     @property
-    def is_huge(self):
+    def is_huge(self) -> bool:
         return self._size > 100
 
-    def __str__(self):
+    def __str__(self) -> str:
         if self._has_goal_data:
             return " G "
 
@@ -75,12 +76,15 @@ class Node:
 
         return " . "
 
-    def __lt__(self, other: "Node"):
+    def __lt__(self, other: Node) -> bool:
         return self.position < other.position
 
     @classmethod
-    def from_string(cls, description) -> "Node":
+    def from_string(cls, description) -> Self:
         re_match = re.match(r"/dev/grid/node-x(\d+)-y(\d+)\s+\d+T\s+(\d+)T\s+(\d+)T\s+(\d+)%", description)
+
+        if re_match is None:
+            raise ValueError(f"Invalid node description: {description}")
 
         return cls(
             x=int(re_match.group(1)),
@@ -91,7 +95,7 @@ class Node:
         )
 
 
-def display_grid(nodes: list[Node]):
+def display_grid(nodes: list[Node]) -> None:
     dim_y = max(_.y for _ in nodes)
 
     for line in range(dim_y):
@@ -124,14 +128,13 @@ def find_minimum_swaps(nodes: list[Node], target: tuple[int, int]) -> int:
     min_swaps = abs(connection_x - zero_node_at_x) + abs(wall_y - zero_node_at_y)
     # Move it right next to goal data
     min_swaps += abs(connection_x - goal_data_at_x) + abs(wall_y - goal_data_at_y) - 1
-    print(min_swaps)
     # Moving the data to the target
     min_swaps += (abs(goal_data_at_x - target_x) - 1) * 5 + 1
 
     return min_swaps
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         nodes = [Node.from_string(_) for _ in f.readlines()[2:]]
 

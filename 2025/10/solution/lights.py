@@ -2,7 +2,7 @@ from typing import Sized
 
 
 class Lights(Sized):
-    def __init__(self, values: list[bool]):
+    def __init__(self, values: list[bool]) -> None:
         self._values = values
 
     def __len__(self) -> int:
@@ -17,14 +17,17 @@ class Lights(Sized):
     def __iter__(self):
         return iter(self._values)
 
-    def __eq__(self, other: Lights) -> bool:
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Lights):
+            return NotImplemented
+
         return self._values == other.values
 
     def __lt__(self, other: Lights) -> bool:
         return sum(self._values) < sum(other._values)
 
     @property
-    def numeric(self):
+    def numeric(self) -> int:
         return sum(int(_) * (2 ** idx) for idx, _ in enumerate(self._values))
 
     @property

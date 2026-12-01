@@ -15,7 +15,7 @@ class JunctionBox(NamedTuple):
         return sqrt(self.x ** 2 + self.y ** 2 + self.z ** 2)
 
 
-def main(filename: str, connections: int):
+def main(filename: str, connections: int) -> None:
     with open(filename) as f:
         junctions = [JunctionBox(*[int(_) for _ in line.split(",")]) for line in f.readlines()]
 

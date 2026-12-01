@@ -2,13 +2,13 @@ from itertools import product
 
 
 class Matrix:
-    def __init__(self, idx: str):
+    def __init__(self, idx: str) -> None:
         self.idx = idx
         self.rows = [[_ for _ in row] for row in idx.split("/")]
         self.dimension = len(self.rows)
         self.pixel_count = sum(sum(_ == "#" for _ in row) for row in self.rows)
 
-    def rotate(self) -> "Matrix":
+    def rotate(self) -> Matrix:
         # Transpose
         transposed_rows = [[""] * self.dimension for _ in range(self.dimension)]
         for column in range(self.dimension):
@@ -22,10 +22,10 @@ class Matrix:
 
         return Matrix(new_idx[:-1])
 
-    def flip_vertical(self) -> "Matrix":
+    def flip_vertical(self) -> Matrix:
         return Matrix("/".join(["".join(_)[::-1] for _ in self.rows]))
 
-    def flip_horizontal(self) -> "Matrix":
+    def flip_horizontal(self) -> Matrix:
         return Matrix("/".join("".join(_) for _ in reversed(self.rows)))
 
     def split_into_parts(self, divisor: int) -> list[str]:
@@ -51,7 +51,7 @@ class Matrix:
         return idxs
 
     @classmethod
-    def from_parts(cls, parts: list["Matrix"], parts_per_row: int) -> "Matrix":
+    def from_parts(cls, parts: list[Matrix], parts_per_row: int) -> Matrix:
         split_part_idxs = [_.idx.split("/") for _ in parts]
         part_dimension = len(split_part_idxs[0][0])
 
@@ -86,7 +86,7 @@ def find_rule(matrix: Matrix, rules: dict[str, str]) -> tuple[str | None, list[s
     return None, add_to_rules
 
 
-def evolve_matrix(matrix: Matrix, rules: dict[str, str]) -> Matrix | None:
+def evolve_matrix(matrix: Matrix, rules: dict[str, str]) -> Matrix:
     flipped_vertically = matrix.flip_vertical()
     flipped_horizontally = matrix.flip_horizontal()
 
@@ -94,9 +94,13 @@ def evolve_matrix(matrix: Matrix, rules: dict[str, str]) -> Matrix | None:
     if new_idx is None:
         new_idx, new_add = find_rule(flipped_vertically, rules=rules)
         add_to_rule += new_add
+
     if new_idx is None:
         new_idx, new_add = find_rule(flipped_horizontally, rules=rules)
         add_to_rule += new_add
+
+    if new_idx is None:
+        raise ValueError("Invalid rule.")
 
     for idx in add_to_rule:
         rules[idx] = new_idx
@@ -115,11 +119,8 @@ def build_evolutions(rules: dict[str, str]) -> dict[str, tuple[int, int, int, li
         initial_count = matrix.pixel_count
 
         four = evolve_matrix(matrix=matrix, rules=rules)
-
         threes_from_four = [evolve_matrix(Matrix(_), rules=rules) for _ in four.split_into_parts(divisor=2)]
-
         six = Matrix.from_parts(parts=threes_from_four, parts_per_row=2)
-
         threes_from_six = [evolve_matrix(Matrix(_), rules=rules) for _ in six.split_into_parts(divisor=3)]
         nine_ids = [_.idx for _ in threes_from_six]
 
@@ -128,7 +129,7 @@ def build_evolutions(rules: dict[str, str]) -> dict[str, tuple[int, int, int, li
     return evolutions
 
 
-def main(filename: str, initial_state: str, iterations: int):
+def main(filename: str, initial_state: str, iterations: int) -> None:
     with open(filename) as f:
         rule_strings = [_.strip() for _ in f.readlines()]
 

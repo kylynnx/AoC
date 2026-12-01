@@ -8,7 +8,7 @@ from lights import Lights
 
 
 class Machine:
-    def __init__(self, lights: Lights, buttons: list[Button], joltages: list[int]):
+    def __init__(self, lights: Lights, buttons: list[Button], joltages: list[int]) -> None:
         self._lights = lights
         self._buttons = buttons
         self._joltages = joltages
@@ -94,4 +94,12 @@ class Machine:
             )
         problem.solve(COIN_CMD(msg=False, path=pulp_cbc_path))
 
-        self._joltages_configuration_length = int(problem.objective.value())
+        if problem.objective is None:
+            raise ValueError()
+
+        value = problem.objective.value()
+
+        if value is None:
+            raise ValueError()
+
+        self._joltages_configuration_length = int(value)

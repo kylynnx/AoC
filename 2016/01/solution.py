@@ -6,7 +6,7 @@ class Direction(Enum):
     L = complex(0, 1)
 
 
-def turn_and_walk(turn_direction: Direction, distance: int, position: complex, previous_direction: complex) -> (complex, complex):
+def turn_and_walk(turn_direction: Direction, distance: int, position: complex, previous_direction: complex) -> tuple[complex, complex]:
     next_direction = turn_direction.value * previous_direction
 
     position += next_direction * distance
@@ -30,7 +30,7 @@ def manhattan_distance(position: complex) -> complex:
     return int(abs(position.real) + abs(position.imag))
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename, "r") as f:
         step_description = f.read()
 
@@ -66,5 +66,5 @@ def main(filename: str):
     print(f"The first position visited twice is {distance_visited} blocks away.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

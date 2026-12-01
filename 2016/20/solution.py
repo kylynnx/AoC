@@ -1,4 +1,4 @@
-def main(filename: str, max_value: int):
+def main(filename: str, max_value: int) -> None:
     with open(filename) as f:
         forbidden_ranges = sorted(
             [tuple(int(_) for _ in __.strip("\n").split("-")) for __ in f.readlines()],
@@ -14,7 +14,7 @@ def main(filename: str, max_value: int):
     print(f"In total {allowed_ip_count} IPs are allowed.")
 
 
-def count_blocked_ips(forbidden_ranges):
+def count_blocked_ips(forbidden_ranges) -> int:
     blocked_ip_count = 0
 
     current_min, current_max = forbidden_ranges[0]
@@ -33,7 +33,6 @@ def count_blocked_ips(forbidden_ranges):
     return blocked_ip_count
 
 
-
 def find_lowest_allowed_ip(forbidden_ranges) -> int | None:
     candidates = [x + 1 for _, x in forbidden_ranges]
 
@@ -46,5 +45,4 @@ def find_lowest_allowed_ip(forbidden_ranges) -> int | None:
 
 if __name__ == "__main__":
     main(filename="test.txt", max_value=9)
-    print("")
     main(filename="input.txt", max_value=4294967295)

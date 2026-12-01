@@ -1,9 +1,12 @@
 import re
-from subprocess import check_call
 
 
-def deserialize_line(line: str):
+def deserialize_line(line: str) -> list[int]:
     match = re.match(r"(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})", line)
+    
+    if match is None:
+        raise ValueError(f"Invalid line format: {line}")
+
     return [int(match.group(1)), int(match.group(2)), int(match.group(3))]
 
 
@@ -12,11 +15,12 @@ def check_triangle(sides: list[int]) -> bool:
     return sides[0] + sides[1] > sides[2]
 
 
-def load_file(filename: str):
+def load_file(filename: str) -> list[str]:
     with open(filename) as f:
         return [_.strip("\n").strip(" ") for _ in f.readlines()]
 
-def horizontal(filename: str):
+
+def horizontal(filename: str) -> int:
     lines = load_file(filename)
 
     valid_triangles = 0
@@ -26,10 +30,10 @@ def horizontal(filename: str):
         if check_triangle(sides):
             valid_triangles += 1
 
-    print(valid_triangles)
+    return valid_triangles
 
 
-def vertical(filename: str):
+def vertical(filename: str) -> int:
     lines = load_file(filename)
 
     count_triangles = len(lines) // 3
@@ -50,13 +54,16 @@ def vertical(filename: str):
         valid_triangles += check_triangle(second_triangle)
         valid_triangles += check_triangle(third_triangle)
 
-    print(valid_triangles)
+    return valid_triangles
 
 
-def main(filename: str):
-    horizontal(filename)
-    vertical(filename)
+def main(filename: str) -> None:
+    possible = horizontal(filename)
+    print(f"Reading horizontally there are {possible} possible triangles.")
+
+    possible = vertical(filename)
+    print(f"Reading vertically there are {possible} possible triangles.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

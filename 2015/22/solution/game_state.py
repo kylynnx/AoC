@@ -14,11 +14,11 @@ class GameState:
             player_hp: int = 50,
             player_armor: int = 0,
             mana_spent: int = 0,
-            spells_cast: list[SpellType] = None,
-            available_spells: list[Type[BaseSpell]] = None,
-            active_spells: list[BaseSpell] = None,
+            spells_cast: list[SpellType] | None = None,
+            available_spells: list[Type[BaseSpell]] | None = None,
+            active_spells: list[BaseSpell] | None = None,
             is_hard_mode: bool = False,
-    ):
+    ) -> None:
         self._player_mana = player_mana
         self._player_hp = player_hp
         self._player_armor = player_armor
@@ -45,24 +45,24 @@ class GameState:
             self._available_spells = available_spells
 
     @property
-    def boss_hp(self):
+    def boss_hp(self) -> int:
         return self._boss_hp
 
     @property
-    def mana_spent(self):
+    def mana_spent(self) -> int:
         return self._mana_spent
 
     @property
-    def spells_cast(self):
+    def spells_cast(self) -> list[SpellType]:
         return [_.value for _ in self._spells_cast]
 
-    def __lt__(self, other):
+    def __lt__(self, other) -> bool:
         if not isinstance(other, GameState):
-            raise ValueError(f"Cannot compare {self.__class__} to {type(other)}")
+            return NotImplemented
 
         return (self.mana_spent, self.boss_hp) < (other.mana_spent, other.boss_hp)
 
-    def apply_effect(self, change: GameStateChange | None):
+    def apply_effect(self, change: GameStateChange | None) -> None:
         if change is None:
             return
 
@@ -71,7 +71,7 @@ class GameState:
         self._player_mana += change.player_mana_change
         self._player_armor += change.player_armor_change
 
-    def apply_spells(self):
+    def apply_spells(self) -> None:
         new_active = []
 
         for spell in self._active_spells:
@@ -85,12 +85,12 @@ class GameState:
 
         self._active_spells = new_active
 
-    def apply_eot_effects(self):
+    def apply_eot_effects(self) -> None:
         for effect in self._eot_events:
             self.apply_effect(effect)
         self._eot_events = []
 
-    def boss_turn(self):
+    def boss_turn(self) -> bool | None:
         self.apply_spells()
 
         if self._boss_hp <= 0:
@@ -103,7 +103,7 @@ class GameState:
 
         return None
 
-    def get_next_states(self):
+    def get_next_states(self) -> tuple[bool, list[GameState] | None]:
         if self._is_hard_mode:
             self._player_hp -= 1
 
@@ -143,4 +143,5 @@ class GameState:
             new_state.apply_effect(new_spell.effect_on_cast)
 
             next_states.append(new_state)
+
         return False, next_states

@@ -1,4 +1,4 @@
-def main(filename: str):
+def main(filename: str) -> None:
     with open(filename) as f:
         banks = [int(_) for _ in f.read().split("\t")]
 

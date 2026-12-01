@@ -1,87 +1,86 @@
 from enum import Enum
-from typing import Dict, List, Tuple, Type
 
 
 class Directions(Enum):
-    LEFT = 'left'
-    RIGHT = 'right'
-    UP = 'up'
-    DOWN = 'down'
+    LEFT = "left"
+    RIGHT = "right"
+    UP = "up"
+    DOWN = "down"
 
 
 class ElementType(Enum):
-    EMPTY = '.'
-    HORIZONTAL_SPLITTER = '|'
-    VERTICAL_SPLITTER = '-'
-    LEFT_MIRROR = '\\'
-    RIGHT_MIRROR = '/'
-    BEAM_STOPPER = '*'
-    ENERGIZED = '#'
+    EMPTY = "."
+    HORIZONTAL_SPLITTER = "|"
+    VERTICAL_SPLITTER = "-"
+    LEFT_MIRROR = "\\"
+    RIGHT_MIRROR = "/"
+    BEAM_STOPPER = "*"
+    ENERGIZED = "#"
 
 
 class Coordinate:
-    def __init__(self, x: int, y: int):
+    def __init__(self, x: int, y: int) -> None:
         self._x = x
         self._y = y
 
     @property
-    def x(self):
+    def x(self) -> int:
         return self._x
 
     @property
-    def y(self):
+    def y(self) -> int:
         return self._y
 
 
 class ElementFactory:
-    __registered_elements: Dict[ElementType, Type['LightElement']] = {}
+    __registered_elements: dict[ElementType, type[LightElement]] = {}
 
     @staticmethod
-    def register(element_type: ElementType, element_class: Type['LightElement']):
+    def register(element_type: ElementType, element_class: type[LightElement]) -> None:
         ElementFactory.__registered_elements[element_type] = element_class
 
     @staticmethod
-    def get_element(element_str: str, coordinate: Coordinate):
+    def get_element(element_str: str, coordinate: Coordinate) -> LightElement:
         return ElementFactory.__registered_elements[ElementType(element_str)](coordinate)
 
 
 class LightElement:
-    _element_type: ElementType = None
-    _direction_mapping: Dict[Directions, Tuple[Directions, ...]] = {}
+    _element_type: ElementType | None = None
+    _direction_mapping: dict[Directions, tuple[Directions, ...]] = {}
 
-    def __init_subclass__(cls, **kwargs):
+    def __init_subclass__(cls, **kwargs) -> None:
         if cls._element_type is None:
-            raise ValueError('Must set `element_type`')
+            raise ValueError("Must set `element_type`")
 
         ElementFactory.register(element_type=cls._element_type, element_class=cls)
 
-    def __init__(self, coordinate: Coordinate):
+    def __init__(self, coordinate: Coordinate) -> None:
         self._is_energized = False
         self._entry_directions = set()
         self._coordinate = coordinate
 
     @property
-    def is_energized(self):
+    def is_energized(self) -> bool:
         return self._is_energized
 
-    def __str__(self):
-        return self._element_type.value
+    def __str__(self) -> str:
+        return self._element_type.value if self._element_type else ""
 
     @property
-    def energy_string(self):
+    def energy_string(self) -> str:
         if self._is_energized:
             return ElementType.ENERGIZED.value
 
         return ElementType.EMPTY.value
 
-    def _energize(self):
+    def _energize(self) -> None:
         self._is_energized = True
 
-    def reset(self):
+    def reset(self) -> None:
         self._is_energized = False
         self._entry_directions = set()
 
-    def propagate(self, entry_direction: Directions) -> List[Tuple[Directions, Coordinate]]:
+    def propagate(self, entry_direction: Directions) -> list[tuple[Directions, Coordinate]]:
         if entry_direction in self._entry_directions:
             return []
 
@@ -109,7 +108,7 @@ class LightElement:
 class BeamStopper(LightElement):
     _element_type = ElementType.BEAM_STOPPER
 
-    def propagate(self, entry_direction: Directions) -> List[Coordinate]:
+    def propagate(self, entry_direction: Directions) -> list[tuple[Directions, Coordinate]]:
         return []
 
     @property

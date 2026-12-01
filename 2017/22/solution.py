@@ -26,7 +26,7 @@ class TurnDirection:
 
 
 class Grid(defaultdict):
-    def __missing__(self, key):
+    def __missing__(self, key) -> GridStates:
         obj = GridStates.CLEAN
         self[key] = obj
         return obj
@@ -87,7 +87,7 @@ def work(grid: Grid, start: complex, bursts: int, state_change: Callable[[GridSt
     return infections
 
 
-def main(filename: str, bursts_before_evolution: int, bursts_after_evolution: int):
+def main(filename: str, bursts_before_evolution: int, bursts_after_evolution: int) -> None:
     with open(filename) as f:
         rows = [_.strip() for _ in f.readlines()]
 

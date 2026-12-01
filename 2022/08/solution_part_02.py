@@ -9,7 +9,7 @@ def get_vision_length(tree_height: int, partial_line: str) -> int:
     return vision_length
 
 
-def get_scenic_score(index_tree: int, tree_line: str, index_rotated_tree: int, rotated_tree_line: str):
+def get_scenic_score(index_tree: int, tree_line: str, index_rotated_tree: int, rotated_tree_line: str) -> int:
     if index_tree in [0, len(tree_line) - 1] or index_rotated_tree in [0, len(rotated_tree_line) - 1]:
         return 0
 
@@ -23,9 +23,9 @@ def get_scenic_score(index_tree: int, tree_line: str, index_rotated_tree: int, r
     return left_vision * right_vision * up_vision * down_vision
 
 
-def main(filename: str):
-    with open(filename, 'r') as _f:
-        tree_lines = [_.strip('\n') for _ in _f.readlines()]
+def main(filename: str) -> None:
+    with open(filename, "r") as _f:
+        tree_lines = [_.strip("\n") for _ in _f.readlines()]
 
     rotated_tree_lines = rotate(tree_lines)
     tree_lines_length = len(tree_lines)
@@ -46,8 +46,9 @@ def main(filename: str):
             current_x += 1
         current_y += 1
 
-    print(max(scenic_scores))
+    print(f"The highest scenic score is {max(scenic_scores)}.")
 
 
-if __name__ == '__main__':
-    main('input.txt')
+if __name__ == "__main__":
+    main("test.txt")
+    main("input.txt")

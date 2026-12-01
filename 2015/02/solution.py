@@ -29,7 +29,7 @@ def calculate_ribbon_length(edges: list[int]) -> int:
     return ribbon_length
 
 
-def main(filename: str):
+def main(filename: str) -> None:
     presents = read_presents(filename)
 
     wrap_area = 0
@@ -44,5 +44,5 @@ def main(filename: str):
     print(f"Ribbon length: {ribbon_length}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main("input.txt")

@@ -1,10 +1,10 @@
 from reverse_replacement import ReverseReplacement
 
-REPL_LIST = list[ReverseReplacement]
+ReplacementList = list[ReverseReplacement]
 
 
 class MoleculeAnalyzer:
-    def __init__(self, molecule: str, intermediates: REPL_LIST, finalizers: REPL_LIST):
+    def __init__(self, molecule: str, intermediates: ReplacementList, finalizers: ReplacementList) -> None:
         self._molecule = molecule
         self._intermediates = intermediates
         self._finalizers = finalizers

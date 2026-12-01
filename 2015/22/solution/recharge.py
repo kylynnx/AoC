@@ -2,6 +2,7 @@ from base_spell import BaseSpell
 from game_state_change import GameStateChange
 from spell_type import SpellType
 
+
 gain_mana = GameStateChange(player_mana_change=101)
 
 

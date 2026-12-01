@@ -1,14 +1,17 @@
 from heapq import heappush, heappop
-from typing import Tuple, List
+from typing import Callable
 
 from direction import Direction, allowed_directions, invert
 from ground_type import GroundType, direction_from_slope
 
+type Point = tuple[int, int]
+type NeighborList = list[tuple[Point, Direction]]
 
-class GraphBuilder:
-    def __init__(self, filename: str, graph_class, graph_class_keywords, set_edge_function):
-        with open(filename, 'r') as _f:
-            raw_lines = [_.strip('\n') for _ in _f.readlines()]
+
+class GraphBuilder[T]:
+    def __init__(self, filename: str, graph_class: type[T], graph_class_keywords: dict[str, bool], set_edge_function: Callable[[T, Point, Point, int], None]) -> None:
+        with open(filename, "r") as _f:
+            raw_lines = [_.strip("\n") for _ in _f.readlines()]
 
         self._dim_x = len(raw_lines[0])
         self._dim_y = len(raw_lines)
@@ -25,11 +28,10 @@ class GraphBuilder:
 
         self.build_graph()
 
-    def __contains__(self, item: Tuple[int, int]) -> bool:
+    def __contains__(self, item: tuple[int, int]) -> bool:
         return 0 <= item[0] < self._dim_x and 0 <= item[1] < self._dim_y
 
-    def _get_neighbors(self, position: Tuple[int, int], direction: Direction
-                       ) -> Tuple[List[Tuple[Tuple[int, int], Direction]], bool]:
+    def _get_neighbors(self, position: tuple[int, int], direction: Direction) -> tuple[NeighborList, bool]:
         if (ground_type := self._ground[self.get_lexic(position)]) in self._slope_types:
             new_direction = direction_from_slope(ground_type)
             new_position = (position[0] + new_direction.value[0], position[1] + new_direction.value[1])
@@ -54,10 +56,10 @@ class GraphBuilder:
 
         return neighbors, toggle_node
 
-    def get_lexic(self, coordinate: Tuple[int, int]):
+    def get_lexic(self, coordinate: tuple[int, int]) -> int:
         return coordinate[0] + coordinate[1] * self._dim_x
 
-    def build_graph(self):
+    def build_graph(self) -> None:
         visited = set()
         _stack = []
         heappush(_stack, (self.start, self.start, Direction.DOWN))
@@ -91,13 +93,13 @@ class GraphBuilder:
             self._set_edge_function(self._graph, path_start, current_position, steps)
 
     @property
-    def graph(self):
+    def graph(self) -> T:
         return self._graph
 
     @property
-    def start(self):
+    def start(self) -> Point:
         return 1, 0
 
     @property
-    def end(self):
+    def end(self) -> Point:
         return self._dim_x - 2, self._dim_y - 1
