@@ -1,12 +1,15 @@
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  Advent of Code - 421/552 ⭐
+  Advent of Code - 423/554 ⭐
 </h1>
 <h1 align="center">
-  2026 - 2 ⭐ - Python
+  2026 - 4 ⭐ - Python
 </h1>
 <a href="2026/01/solution.py">
   <img src=".aoc_tiles/tiles/2026/01.png" width="161px">
+</a>
+<a href="2026/02/solution.py">
+  <img src=".aoc_tiles/tiles/2026/02.png" width="161px">
 </a>
 <h1 align="center">
   2025 - 24 ⭐ - Python
