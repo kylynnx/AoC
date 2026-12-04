@@ -10,7 +10,6 @@ def load_trees(filename: str) -> set[complex]:
     with open(filename) as f:
         lines = [_.strip() for _ in f.readlines()]
 
-
     trees = set()
 
     for y, line in enumerate(lines):
