@@ -8,14 +8,9 @@ class Microwave:
 
     def _update_items(self, last_items: set[int]) -> set[int]:
         next_items = set()
-        handled_items = set()
 
         for item in last_items:
-            if item in handled_items:
-                continue
-
             next_items.update({button.press(item) for button in self._buttons})
-            handled_items.add(item)
 
         return next_items
 

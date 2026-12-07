@@ -21,6 +21,7 @@ petname = "*"
 regex = "*"
 matplotlib = "*"
 scipy = "*"
+z3-solver = "*"
 
 [feature.lint.dependencies]
 pre-commit = "*"
